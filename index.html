@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint Trades</title>
+<link rel="icon" href="avatar.jpg">
+<meta name="description" content="Blueprint Trades: trading education on reading charts, sizing risk and keeping a written plan. Coming soon.">
+<style>
+/* layout: left-aligned drafting sheet, hero with worked example, offers as a ruled price schedule */
+:root{color-scheme:dark;--bg:#030a1b;--panel:#0a1630;--ink:#f1f6ff;--muted:#a7b6d6;--blue:#3d93ff;--line:#1a2d52;--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;color:var(--ink);font:17px/1.55 var(--body)}
+.wrap{max-width:920px;margin:0 auto;background:var(--bg);border-inline:1px solid var(--line);padding:0 clamp(18px,5vw,56px) 48px}
+h1,h2,h3{font-family:var(--display);line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,9vw,76px);max-width:11ch}
+h2{font-size:34px;margin-bottom:18px}
+h3{font-size:24px}
+p{max-width:62ch}
+a{color:var(--blue)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<style>
+.banner{display:block;width:calc(100% + 2 * clamp(18px,5vw,56px));margin:0 calc(-1 * clamp(18px,5vw,56px));height:clamp(60px,11vw,103px);object-fit:cover}
+header{display:flex;justify-content:flex-end;gap:24px;flex-wrap:wrap;gap:8px;padding:20px 0;font-family:var(--display);font-size:22px;font-weight:700}
+.hero{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;padding:36px 0 52px}
+.hero>div{flex:1 1 320px;min-width:0}
+.sheet{background:var(--panel);border:2px solid var(--blue);padding:20px;font-variant-numeric:tabular-nums}
+.sheet dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:12px 0 0}
+.sheet dt{color:var(--muted)}.sheet dd{margin:0;text-align:right;font-weight:600}
+</style>
+<img class="banner" src="banner.jpg" alt="Blueprint Trades" width="2400" height="268">
+<header><a href="#join">Ways to join</a><a href="#contact">Contact</a></header>
+<div class="hero">
+  <div>
+    <h1>Plan the trade before you place it.</h1>
+    <p>Trading lessons on reading charts, sizing risk and keeping a written plan.</p>
+    <p><a href="#join">See what's included</a></p>
+  </div>
+  <div class="sheet">
+    <h3>Example: how big should a position be?</h3>
+    <dl>
+      <dt>Account</dt><dd>$5,000</dd>
+      <dt>Risk on this trade (1%)</dt><dd>$50</dd>
+      <dt>Entry price</dt><dd>$20.00</dd>
+      <dt>Stop price</dt><dd>$19.00</dd>
+      <dt>Shares (50 ÷ 1.00)</dt><dd>50</dd>
+    </dl>
+    <p style="margin-bottom:0;font-size:14px;color:var(--muted)">Made-up numbers for teaching. Gaps and fees can make a loss larger.</p>
+  </div>
+</div>
+<section id="join">
+<style>
+.offer{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.offer h3{flex:0 0 240px}.offer p{flex:1 1 240px;margin:0}
+.offer .price{flex:0 0 150px;font-family:var(--display);font-size:26px;font-weight:700;color:var(--blue)}
+.offer small{display:block;font:14px var(--body);color:var(--muted)}
+</style>
+  <h2>Ways to join</h2>
+  <div class="offer"><h3>Blueprint Start</h3><p>Two intro lessons and the community chat.</p><span class="price">Coming soon</span></div>
+  <div class="offer"><h3>Blueprint Course</h3><p>All six lessons with worksheets.</p><span class="price">Coming soon</span></div>
+  <div class="offer"><h3>Blueprint Membership</h3><p>The course, plus chat and forum.</p><span class="price">Coming soon</span></div>
+</section>
+<section>
+<style>
+ol{list-style-position:inside;padding:0;margin:0;columns:2 280px;column-gap:32px}
+li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+li::marker{color:var(--blue);font-weight:700}
+</style>
+  <h2>The six lessons</h2>
+  <ol>
+    <li>Market and order basics</li>
+    <li>Reading charts</li>
+    <li>Risk and position sizing</li>
+    <li>The Blueprint strategy</li>
+    <li>Journaling and discipline</li>
+    <li>Writing your own trading plan</li>
+  </ol>
+</section>
+<section id="contact">
+  <h2>Questions</h2>
+  <p>Email <a href="mailto:hello@blueprinttrades.com">hello@blueprinttrades.com</a>.</p>
+</section>
+<section style="font-size:14px;color:var(--muted)">
+  <p>Blueprint Trades provides education only. Nothing here is financial or investment advice or a recommendation to buy or sell anything. Trading carries a high risk of loss, and you can lose all the money you put in. Past results do not guarantee future results.</p>
+</section>
+</main>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
+</body>
+</html>
