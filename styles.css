@@ -124,6 +124,7 @@ footer .wrap{padding-block:clamp(64px,7vw,104px) 40px}
 .titleblock{display:grid;grid-template-columns:28% 1fr;margin-top:clamp(56px,7vw,104px);border:1px solid #ffffff99}
 .titleblock>*{padding:24px}
 .titleblock .notice{max-width:none;border-left:1px solid #ffffff99;font-size:16px}
+.notice p+p{margin-top:10px}
 .titleblock .brand{align-items:center;font-size:21px}
 
 @media (max-width:1040px){
