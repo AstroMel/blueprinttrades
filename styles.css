@@ -1,0 +1,163 @@
+/* Two kinds of print: a blueprint (white lines on blue) for the plan and the
+   footer, a whiteprint (blue lines on white) for everything you read between.
+   Red pencil marks the stop and nothing else. */
+@font-face{font-family:"National Park";src:url(fonts/national-park.woff2) format("woff2");font-weight:200 800;font-display:swap}
+
+:root{
+  --blue:#123fae;
+  --paper:#f3f7ff;
+  --ink:#0b2566;
+  --drawn:#2a5bd0;
+  --faint:#bccdf2;
+  --chalk:#fff;
+  --pencil:#c9361f;
+  --pencil-on-blue:#ffb09b;
+  --gutter:clamp(20px,4.5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 "National Park",ui-rounded,system-ui,sans-serif}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
+h1,h2{font-weight:300;line-height:1.04;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(46px,6.1vw,84px)}
+h2{font-size:clamp(38px,4.2vw,58px)}
+h3{font-size:22px;font-weight:500;line-height:1.2}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.defs{position:absolute}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:var(--gutter)}
+.print{background:var(--blue);color:var(--chalk);overflow:clip}
+
+/* Header */
+.top{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:22px}
+.brand{display:inline-flex;align-items:center;gap:12px;font-size:23px;font-weight:600;text-decoration:none}
+.brand svg{width:29px;height:35px;fill:currentColor}
+.top nav{display:flex;gap:clamp(18px,2.5vw,36px)}
+.top nav a{padding-block:10px;text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+
+/* Hero. --m is one share, --k is one dollar. 10 shares by $0.20 is one grid
+   square, so every square is $2 of risk. plan.js only changes --d and --n. */
+.hero{--m:3.2px;--k:160px;--right:460px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--right);grid-template-rows:300px 420px;column-gap:40px}
+.pitch{grid-area:1/1;position:relative;z-index:1;padding-top:26px;height:0}
+.pitch p{max-width:34ch;margin:22px 0 26px;font-size:21px;line-height:1.4}
+.button{display:inline-block;padding:13px 22px 14px;background:var(--chalk);color:var(--blue);font-weight:600;text-decoration:none;border-radius:3px}
+.button:hover{background:#dfe9ff}
+.sums{grid-area:1/2;position:relative;z-index:1;align-self:start;padding-top:30px;font-variant-numeric:tabular-nums}
+.sums div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+.sums dd{font-weight:600}
+.sums .total{margin-top:6px;padding-top:11px;border-top:1px solid;font-size:21px}
+.sheet{grid-area:2/2}
+.caption{grid-area:2/1;position:relative;align-self:end;max-width:560px;padding-bottom:34px;font-size:16px}
+.hint{margin-bottom:4px;font-size:18px;font-weight:600}
+
+.plan{--d:1;--n:50;--w:calc(var(--n)*var(--m));--h:calc(var(--d)*var(--k));position:relative;font-variant-numeric:tabular-nums;line-height:1.15}
+.plan>*{position:absolute}
+.grid{--s:calc(var(--m)*10);left:calc(var(--s)*-60);top:calc(var(--s)*-40);width:calc(var(--s)*120);height:calc(var(--s)*80);
+  background:
+    linear-gradient(#ffffff2b 1px,#0000 1px) 0 0/calc(var(--s)*5) calc(var(--s)*5),
+    linear-gradient(90deg,#ffffff2b 1px,#0000 1px) 0 0/calc(var(--s)*5) calc(var(--s)*5),
+    linear-gradient(#ffffff14 1px,#0000 1px) 0 0/var(--s) var(--s),
+    linear-gradient(90deg,#ffffff14 1px,#0000 1px) 0 0/var(--s) var(--s)}
+.candles{left:0;top:0;width:1px;height:1px;overflow:visible;stroke:var(--chalk);stroke-width:1.5;--body:var(--blue)}
+.up{fill:var(--body,var(--paper))}
+.down{fill:currentColor}
+.line{left:-26px;width:calc(var(--right) + 26px);border-top:2px solid}
+.line>span{position:absolute;right:0;white-space:nowrap}
+.entry{top:-1px}
+.entry>span{bottom:9px}
+.stop{top:calc(var(--h) - 1px);color:var(--pencil-on-blue)}
+.stop>span{top:9px}
+.box{left:0;top:0;width:var(--w);height:var(--h);display:grid;place-content:center;justify-items:center;border:2px solid;background:#ffffff26;font-size:15px}
+.box b{font-size:19px;font-weight:600}
+.dim b{font-weight:600}
+.dim::before,.dim::after{content:"";position:absolute;background:currentColor}
+.tall{left:calc(var(--w) + 20px);top:0;height:var(--h);width:11px;display:flex;align-items:center}
+.tall::before{left:5px;top:0;bottom:0;width:1px}
+.tall::after{inset:0;background:none;border-block:1px solid}
+.tall>span{padding-left:20px;white-space:nowrap}
+.tall b{display:block}
+.wide{left:0;top:calc(var(--h) + 34px);width:var(--w);height:11px}
+.wide::before{top:5px;left:0;right:0;height:1px}
+.wide::after{inset:0;background:none;border-inline:1px solid}
+.wide>span{position:absolute;top:16px;left:0;white-space:nowrap}
+.handle{left:-48px;top:calc(var(--h) - 24px);width:48px;height:48px;display:grid;place-items:center;border-radius:50%;cursor:ns-resize;touch-action:none;color:var(--chalk)}
+.handle[hidden]{display:none}
+.handle svg{width:34px;height:34px;padding:6px;border-radius:50%;background:var(--pencil-on-blue);fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.handle:hover svg,.handle:active svg{background:var(--chalk)}
+.handle:focus-visible{outline-offset:-4px}
+
+/* Whiteprint sections */
+section.wrap{padding-top:clamp(72px,8vw,120px)}
+.intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 40px;margin-bottom:34px}
+.intro p{font-size:20px}
+
+/* One ruled sheet, not six cards */
+.set{list-style:none;counter-reset:lesson;display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--drawn);border-width:2px 0 0 2px}
+.set li{counter-increment:lesson;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:start;padding-bottom:24px;border:2px solid var(--drawn);border-width:0 2px 2px 0}
+.set svg{grid-column:1/-1;display:block;width:100%;margin-bottom:20px;border-bottom:1px solid var(--drawn);fill:none;stroke:var(--faint);color:var(--faint);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.set svg .up{fill:var(--paper)}
+.set svg .red{stroke:#eab4aa;fill:none}
+.set svg .fill{fill:#2a5bd014}
+.set svg .new{stroke:var(--drawn);color:var(--drawn)}
+.set svg .new .red{stroke:var(--pencil);stroke-width:3.5}
+.set svg text{fill:var(--drawn);stroke:none;font-size:25px;text-anchor:end}
+.set li::before{content:counter(lesson);grid-row:2;padding-left:22px;font-size:22px;font-weight:500;line-height:1.2;color:var(--drawn)}
+.set h3{padding-right:20px}
+.set p{grid-column:2;margin-top:4px;padding-right:20px;font-size:17px}
+
+/* Schedule */
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+thead td{width:28%}
+thead th{padding:0 16px 14px 0;font-size:22px;font-weight:500;line-height:1.2;vertical-align:bottom}
+tbody tr{border-top:1px solid var(--drawn)}
+tbody tr:last-child{border-bottom:1px solid var(--drawn)}
+tbody th,tbody td{position:relative;padding:15px 16px 15px 0;font-weight:400;vertical-align:top}
+td svg{display:block;width:24px;height:24px;margin-top:1px;color:var(--drawn)}
+
+/* Footer */
+footer{margin-top:clamp(80px,9vw,136px)}
+footer .wrap{padding-block:clamp(64px,7vw,104px) 40px}
+.ask p{margin-top:16px;font-size:clamp(20px,2.2vw,28px)}
+.titleblock{display:grid;grid-template-columns:28% 1fr;margin-top:clamp(56px,7vw,104px);border:1px solid #ffffff99}
+.titleblock>*{padding:24px}
+.titleblock .notice{max-width:none;border-left:1px solid #ffffff99;font-size:16px}
+.titleblock .brand{align-items:center;font-size:21px}
+
+@media (max-width:1040px){
+  .hero{--right:min(460px,100%);grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .pitch,.sums,.sheet,.caption{grid-area:auto}
+  .pitch{height:auto}
+  .pitch p{max-width:40ch}
+  .sums{max-width:560px;width:100%;padding-block:0 44px}
+  .sheet{height:480px;padding-top:84px;padding-left:calc(100% - var(--right))}
+  .caption{padding-bottom:28px}
+  .set{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  .top{padding-block:16px 8px}
+  .hero{--m:clamp(1.6px,(100vw - 156px)/100,2.4px);--k:calc(var(--m)*50);--right:calc(100% - 28px)}
+  .pitch{padding-top:20px}
+  .pitch p{margin:18px 0 22px;font-size:19px}
+  .candles use{transform:scale(.7)}
+  .sheet{height:calc(var(--k)*2 + 160px);padding-left:28px;padding-top:80px}
+  .line{width:calc(100% + 26px)}
+  .box b{font-size:clamp(11px,calc(var(--m)*6.4),15px)}
+  .box{font-size:13px}
+  .set h3{font-size:18px}
+  .set p{font-size:16px}
+  .set li{column-gap:8px;padding-bottom:18px}
+  .set li::before{padding-left:12px;font-size:18px}
+  .set svg{margin-bottom:14px;stroke-width:3.5}
+  .set h3,.set p{padding-right:10px}
+  thead td{width:26%}
+  thead th{font-size:15px;padding-right:8px}
+  thead th:last-child,tbody td:last-child{padding-right:0}
+  tbody th,tbody td{font-size:16px;line-height:1.3;padding-right:8px}
+  .titleblock{grid-template-columns:1fr}
+  .titleblock .notice{border-left:0;border-top:1px solid #ffffff99}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

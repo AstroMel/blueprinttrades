@@ -4,91 +4,137 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blueprint Trades</title>
-<link rel="icon" href="avatar.jpg">
 <meta name="description" content="Blueprint Trades: trading education on reading charts, sizing risk and keeping a written plan. Coming soon.">
-<style>
-/* layout: left-aligned drafting sheet, hero with worked example, offers as a ruled price schedule */
-:root{color-scheme:dark;--bg:#030a1b;--panel:#0a1630;--ink:#f1f6ff;--muted:#a7b6d6;--blue:#3d93ff;--line:#1a2d52;--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;color:var(--ink);font:17px/1.55 var(--body)}
-.wrap{max-width:920px;margin:0 auto;background:var(--bg);border-inline:1px solid var(--line);padding:0 clamp(18px,5vw,56px) 48px}
-h1,h2,h3{font-family:var(--display);line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(44px,9vw,76px);max-width:11ch}
-h2{font-size:34px;margin-bottom:18px}
-h3{font-size:24px}
-p{max-width:62ch}
-a{color:var(--blue)}
-section{padding:44px 0;border-top:1px solid var(--line)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<meta name="theme-color" content="#123fae">
+<link rel="icon" href="avatar.jpg">
+<link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main class="wrap">
-<style>
-.banner{display:block;width:calc(100% + 2 * clamp(18px,5vw,56px));margin:0 calc(-1 * clamp(18px,5vw,56px));height:clamp(60px,11vw,103px);object-fit:cover}
-header{display:flex;justify-content:flex-end;gap:24px;flex-wrap:wrap;gap:8px;padding:20px 0;font-family:var(--display);font-size:22px;font-weight:700}
-.hero{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;padding:36px 0 52px}
-.hero>div{flex:1 1 320px;min-width:0}
-.sheet{background:var(--panel);border:2px solid var(--blue);padding:20px;font-variant-numeric:tabular-nums}
-.sheet dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:12px 0 0}
-.sheet dt{color:var(--muted)}.sheet dd{margin:0;text-align:right;font-weight:600}
-</style>
-<img class="banner" src="banner.jpg" alt="Blueprint Trades" width="2400" height="268">
-<header><a href="#join">Ways to join</a><a href="#contact">Contact</a></header>
-<div class="hero">
-  <div>
-    <h1>Plan the trade before you place it.</h1>
-    <p>Trading lessons on reading charts, sizing risk and keeping a written plan.</p>
-    <p><a href="#join">See what's included</a></p>
-  </div>
-  <div class="sheet">
-    <h3>Example: how big should a position be?</h3>
-    <dl>
-      <dt>Account</dt><dd>$5,000</dd>
-      <dt>Risk on this trade (1%)</dt><dd>$50</dd>
-      <dt>Entry price</dt><dd>$20.00</dd>
-      <dt>Stop price</dt><dd>$19.00</dd>
-      <dt>Shares (50 ÷ 1.00)</dt><dd>50</dd>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 266 321">
+    <path fill-rule="evenodd" d="M124 0 0 72v173.5L124 321V184L266 104V72.5L140 0v132.5l26.5-15.5V45L237.5 88.5 124 152.5ZM97 45v122L26 206V85.5ZM32 233l65-34.5V273Z"/>
+    <path d="M213.5 146.5 266 176.5v69L140 321V188l26.5-13.5V273l72-43v-38L187 161Z"/>
+  </symbol>
+  <symbol id="yes" viewBox="0 0 20 20"><path d="m3.5 10.5 4.5 4.5 8.5-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+  <!-- The example trade, in parts. x is time, y is price: entry $20.00 is y 0, 160 units is $1.00. -->
+  <g id="history">
+    <path d="M-684 184v62M-660 196v70M-636 214v56M-612 190v64M-588 168v58M-564 176v66M-540 200v54M-516 178v60M-492 150v62M-468 140v52M-444 152v66M-420 172v50M-396 148v58M-372 122v60M-348 112v50M-324 124v62M-300 140v56M-276 118v58M-252 96v54M-228 104v60M-204 122v52M-180 92v62M-156 70v56M-132 78v54M-108 56v62M-84 34v54M-60 22v50M-36 0v52"/>
+    <path class="up" d="M-619 202h14v40h-14zM-595 180h14v30h-14zM-523 190h14v36h-14zM-499 162h14v34h-14zM-475 150h14v22h-14zM-403 158h14v38h-14zM-379 134h14v34h-14zM-355 122h14v20h-14zM-283 130h14v36h-14zM-259 108h14v26h-14zM-187 104h14v38h-14zM-163 82h14v28h-14zM-115 66h14v40h-14zM-91 44h14v28h-14zM-67 32h14v20h-14zM-43 0h14v38h-14z"/>
+    <path class="down" d="M-691 196h14v32h-14zM-667 210h14v40h-14zM-643 228h14v30h-14zM-571 186h14v38h-14zM-547 210h14v28h-14zM-451 162h14v40h-14zM-427 184h14v24h-14zM-331 132h14v36h-14zM-307 150h14v30h-14zM-235 114h14v34h-14zM-211 132h14v26h-14zM-139 88h14v24h-14z"/>
+  </g>
+</svg>
+
+<div class="print">
+  <header class="wrap top">
+    <a class="brand" href="/" aria-label="Blueprint Trades, home"><svg aria-hidden="true"><use href="#mark"/></svg>Blueprint Trades</a>
+    <nav aria-label="Main"><a href="#lessons">Lessons</a><a href="#join">Ways to join</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="main">
+  <div class="wrap hero">
+    <div class="pitch">
+      <h1>Plan the trade before you place it.</h1>
+      <p>Trading lessons on reading charts, sizing risk and keeping a written plan.</p>
+      <a class="button" href="#join">See what’s included</a>
+    </div>
+
+    <div class="sheet">
+      <div class="plan" id="plan">
+        <div class="grid" aria-hidden="true"></div>
+        <svg class="candles" aria-hidden="true"><use href="#history"/></svg>
+        <div class="line entry" aria-hidden="true"><span>Entry $20.00</span></div>
+        <div class="line stop" aria-hidden="true"><span>Stop <span data-out="stop">$19.00</span></span></div>
+        <div class="box" aria-hidden="true"><b data-out="loss">$50.00</b>at risk</div>
+        <div class="dim tall" aria-hidden="true"><span><b>$<span data-out="distance">1.00</span></b>a share</span></div>
+        <div class="dim wide" aria-hidden="true"><span><b data-out="shares">50</b> shares</span></div>
+        <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Stop price" aria-orientation="vertical" aria-valuemin="18" aria-valuemax="19.5" aria-valuenow="19" aria-valuetext="$19.00. 50 shares, $50.00 at risk." hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption">
+      <p class="hint" id="hint" hidden>Drag the stop to redraw the plan.</p>
+      <p>A wider stop means fewer shares, so the box changes shape but the amount at risk stays near $50. Each square is $2. Made-up prices for teaching. Gaps and fees can make a loss larger.</p>
+    </div>
+
+    <dl class="sums">
+      <div><dt>Account</dt><dd>$5,000</dd></div>
+      <div><dt>Risk on this trade, 1%</dt><dd>$50</dd></div>
+      <div><dt>Entry price</dt><dd>$20.00</dd></div>
+      <div><dt>Stop price</dt><dd data-out="stop">$19.00</dd></div>
+      <div class="total"><dt>Shares, 50 ÷ <span data-out="distance">1.00</span></dt><dd data-out="shares">50</dd></div>
     </dl>
-    <p style="margin-bottom:0;font-size:14px;color:var(--muted)">Made-up numbers for teaching. Gaps and fees can make a loss larger.</p>
   </div>
 </div>
-<section id="join">
-<style>
-.offer{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.offer h3{flex:0 0 240px}.offer p{flex:1 1 240px;margin:0}
-.offer .price{flex:0 0 150px;font-family:var(--display);font-size:26px;font-weight:700;color:var(--blue)}
-.offer small{display:block;font:14px var(--body);color:var(--muted)}
-</style>
-  <h2>Ways to join</h2>
-  <div class="offer"><h3>Blueprint Start</h3><p>Two intro lessons and the community chat.</p><span class="price">Coming soon</span></div>
-  <div class="offer"><h3>Blueprint Course</h3><p>All six lessons with worksheets.</p><span class="price">Coming soon</span></div>
-  <div class="offer"><h3>Blueprint Membership</h3><p>The course, a weekly live market lesson, chat and forum.</p><span class="price">Coming soon</span></div>
-</section>
-<section>
-<style>
-ol{list-style-position:inside;padding:0;margin:0;columns:2 280px;column-gap:32px}
-li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
-li::marker{color:var(--blue);font-weight:700}
-</style>
-  <h2>The six lessons</h2>
-  <ol>
-    <li>Market and order basics</li>
-    <li>Reading charts</li>
-    <li>Risk and position sizing</li>
-    <li>The Blueprint strategy</li>
-    <li>Journaling and discipline</li>
-    <li>Writing your own trading plan</li>
+
+<section class="wrap" id="lessons">
+  <div class="intro">
+    <h2>The six lessons</h2>
+    <p>One example trade, drawn in stages. Each drawing adds the next part.</p>
+  </div>
+  <ol class="set">
+    <li>
+      <svg viewBox="-330 -70 480 300" aria-hidden="true"><g class="new"><path d="M-330 0h480"/></g><text x="136" y="-14">20.00</text></svg>
+      <h3>Market and order basics</h3><p>An order waits at $20.00.</p>
+    </li>
+    <li>
+      <svg viewBox="-330 -70 480 300" aria-hidden="true"><path d="M-330 0h480"/><g class="new"><use href="#history"/></g></svg>
+      <h3>Reading charts</h3><p>The price history behind it.</p>
+    </li>
+    <li>
+      <svg viewBox="-330 -70 480 300" aria-hidden="true"><path d="M-330 0h480"/><use href="#history"/><g class="new"><path class="fill" d="M0 0h120v160H0z"/><path class="red" d="M-24 160h174"/></g></svg>
+      <h3>Risk and position sizing</h3><p>The stop, and the size it allows.</p>
+    </li>
+    <li>
+      <svg viewBox="-330 -70 480 300" aria-hidden="true"><path d="M-330 0h480"/><use href="#history"/><path class="fill" d="M0 0h120v160H0z"/><path class="red" d="M-24 160h174"/><g class="new"><circle cx="-62" cy="34" r="64"/></g></svg>
+      <h3>The Blueprint strategy</h3><p>The setup that leads to the entry.</p>
+    </li>
+    <li>
+      <svg viewBox="-330 -70 480 300" aria-hidden="true"><path d="M-330 0h480"/><use href="#history"/><path class="red" d="M-24 160h174"/><g class="new"><path d="M14-34v52M38-46v50M62-28v66M86 14v72M110 62v104"/><path class="up" d="M7-22h14V6H7zM31-34h14v24H31z"/><path class="down" d="M55-18h14v44H55zM79 26h14v46H79zM103 72h14v88h-14z"/><circle class="red" cx="110" cy="160" r="26"/></g></svg>
+      <h3>Journaling and discipline</h3><p>This one hit its stop and lost the planned $50.</p>
+    </li>
+    <li>
+      <svg viewBox="-330 -70 480 300" aria-hidden="true"><g class="new"><path d="M-10 230v-78h160M-10 191h160M70 152v78"/></g></svg>
+      <h3>Writing your own trading plan</h3><p>A blank sheet for yours.</p>
+    </li>
   </ol>
 </section>
-<section id="contact">
-  <h2>Questions</h2>
-  <p>Email <a href="mailto:hello@blueprinttrades.com">hello@blueprinttrades.com</a>.</p>
-</section>
-<section style="font-size:14px;color:var(--muted)">
-  <p>Blueprint Trades provides education only. Nothing here is financial or investment advice or a recommendation to buy or sell anything. Trading carries a high risk of loss, and you can lose all the money you put in. Past results do not guarantee future results.</p>
+
+<section class="wrap" id="join">
+  <div class="intro">
+    <h2>Ways to join</h2>
+    <p>All three are coming soon.</p>
+  </div>
+  <table>
+    <thead>
+      <tr><td></td><th scope="col">Blueprint Start</th><th scope="col">Blueprint Course</th><th scope="col">Blueprint Membership</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Lessons</th><td>Two intro lessons</td><td>All six</td><td>All six</td></tr>
+      <tr><th scope="row">Worksheets</th><td><span class="sr">Not included</span></td><td><svg role="img" aria-label="Included"><use href="#yes"/></svg></td><td><svg role="img" aria-label="Included"><use href="#yes"/></svg></td></tr>
+      <tr><th scope="row">Weekly live market lesson</th><td><span class="sr">Not included</span></td><td><span class="sr">Not included</span></td><td><svg role="img" aria-label="Included"><use href="#yes"/></svg></td></tr>
+      <tr><th scope="row">Community chat</th><td><svg role="img" aria-label="Included"><use href="#yes"/></svg></td><td><span class="sr">Not included</span></td><td><svg role="img" aria-label="Included"><use href="#yes"/></svg></td></tr>
+      <tr><th scope="row">Forum</th><td><span class="sr">Not included</span></td><td><span class="sr">Not included</span></td><td><svg role="img" aria-label="Included"><use href="#yes"/></svg></td></tr>
+    </tbody>
+  </table>
 </section>
 </main>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
+
+<footer class="print" id="contact">
+  <div class="wrap">
+    <div class="ask">
+      <h2>Questions</h2>
+      <p>Email <a href="mailto:hello@blueprinttrades.com">hello@blueprinttrades.com</a></p>
+    </div>
+    <div class="titleblock">
+      <p class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Blueprint Trades</p>
+      <p class="notice">Blueprint Trades provides education only. Nothing here is financial or investment advice or a recommendation to buy or sell anything. Trading carries a high risk of loss, and you can lose all the money you put in. Past results do not guarantee future results.</p>
+    </div>
+  </div>
+</footer>
+<script src="plan.js" defer></script>
 </body>
 </html>
