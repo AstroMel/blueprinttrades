@@ -133,29 +133,35 @@ section.wrap{padding-top:clamp(72px,8vw,120px)}
 .rules h3{font-size:clamp(26px,2.9vw,40px);font-weight:300;line-height:1.1;letter-spacing:-.008em}
 .rules p{font-size:19px;text-wrap:pretty}
 
-/* The journal: its cover beside a working copy of its trade page */
-.journal{margin-top:clamp(80px,9vw,136px)}
-.journal .wrap{padding-block:clamp(64px,7vw,104px)}
-.journal .intro,.spread{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(36px,5vw,72px)}
-.journal .intro p{text-wrap:pretty}
-.spread{align-items:start}
-/* The journal as a bound book: cover, spine and page block in 3D */
-.cover{padding-top:8px}
-.book{--t:46px;position:relative;width:min(100% - 40px,400px);aspect-ratio:900/1254;margin:0 auto 24px;transform-style:preserve-3d;transform:perspective(1800px) rotateY(24deg);filter:none}
-.book>*{position:absolute;backface-visibility:hidden}
-.book img{inset:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:2px 7px 7px 2px;transform:translateZ(calc(var(--t)/2));box-shadow:inset 0 0 0 1px #ffffff30}
-.book::after{content:"";position:absolute;inset:0;border-radius:2px 7px 7px 2px;pointer-events:none;transform:translateZ(calc(var(--t)/2 + 1px));background:linear-gradient(90deg,#0009 0,#0000 3%,#ffffff40 4.5%,#0000 7%,#0000 70%,#ffffff14 100%)}
-.back{inset:0;background:#15123a;border-radius:2px 7px 7px 2px;transform:translateZ(calc(var(--t)/-2));box-shadow:-34px 30px 46px #000c}
-.spine{top:0;bottom:0;left:calc(var(--t)/-2);width:var(--t);display:grid;place-items:center;background:linear-gradient(90deg,#0b0923,#2a2468 55%,#15123a);transform:rotateY(-90deg)}
-.spine span{writing-mode:vertical-rl;color:#e9c766;font-size:15px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
-.leaves{top:5px;bottom:5px;left:calc(100% - var(--t)/2 - 4px);width:var(--t);background:repeating-linear-gradient(90deg,#f4f0e2 0 2px,#bdb8a6 2px 3px);transform:rotateY(90deg)}
+/* The journal, listed like a product in a shop: photos beside the details */
+.journal{margin-top:clamp(80px,9vw,136px);background:#fff;color:var(--ink)}
+.journal .wrap{padding-block:clamp(56px,7vw,104px)}
+.product{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,4vw,60px);align-items:start}
+#shot{display:block;width:100%;height:auto;aspect-ratio:3/2;border:1px solid #e3e6e4}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+.thumbs a{display:block;border:1px solid #d5dad7}
+.thumbs a[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.thumbs img{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.details h2{font-size:clamp(34px,3.4vw,48px)}
+.details>p{margin-top:14px}
+.details .status{display:inline-block;padding:6px 14px 7px;border:1px solid var(--ink);border-radius:3px;font-weight:600}
+.details h3{margin-top:28px;font-size:19px;font-weight:600}
+.details ul{list-style:none;margin:8px 0 0;padding:0}
+.details li{padding:9px 0;border-bottom:1px solid #e3e6e4;font-size:17px}
+.details .bound{font-size:17px}
 blockquote{margin:28px 0 0}
-blockquote p{font-size:clamp(24px,2.3vw,32px);font-weight:300;line-height:1.2;text-wrap:balance}
-blockquote footer{margin-top:10px}
+blockquote p{font-size:24px;font-weight:300;line-height:1.25;text-wrap:balance}
+blockquote footer{margin-top:8px;font-size:16px}
+.try{max-width:720px;margin:clamp(64px,7vw,104px) auto 0}
+.try .intro{margin-bottom:24px}
+.try h2{font-size:clamp(30px,3vw,40px)}
+
 /* The trade page: printed paper, stitched at the binding, more pages beneath */
-.page{position:relative;margin-right:12px;background:#fbfaf4;color:var(--ink);border-radius:2px 6px 6px 2px;box-shadow:3px 3px 0 #c9c5b6,6px 6px 0 #f1eee3,9px 9px 0 #bab6a7,12px 12px 0 #e6e2d5,0 34px 60px #000c}
-.page::before{content:"";position:absolute;top:0;bottom:0;left:0;width:30px;pointer-events:none;background:repeating-linear-gradient(#0000 0 26px,#8b8777 26px 40px,#0000 40px 66px) 13px 0/2px 100% no-repeat,linear-gradient(90deg,#0003,#0000)}
-.page>h3{padding:18px 24px 18px 40px;background:#1a1a1a;color:#fff;font-size:26px;text-align:center;letter-spacing:.14em;text-transform:uppercase;border-radius:2px 6px 0 0}
+.page{position:relative;margin-left:12px;background:#fbfbfa;color:var(--ink);border-radius:3px;box-shadow:0 0 0 1px #0000000f,0 24px 46px -14px #00000055}
+.page::before{content:"";position:absolute;z-index:1;top:14px;bottom:14px;left:-13px;width:30px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2730%27%20height%3D%2726%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Crect%20x%3D%2719%27%20y%3D%275%27%20width%3D%277%27%20height%3D%2712%27%20rx%3D%271%27%20fill%3D%27%231d1b18%27/%3E%3Cg%20transform%3D%27translate%280%200%29%27%3E%3Cpath%20d%3D%27M22%208C14%200%203%202%204%209C5%2014%2013%2014%2021%2012%27%20stroke%3D%27%237a5c18%27%20stroke-width%3D%273.2%27/%3E%3Cpath%20d%3D%27M22%208C14%200%203%202%204%209C5%2014%2013%2014%2021%2012%27%20stroke%3D%27%23d9b458%27%20stroke-width%3D%272.2%27/%3E%3Cpath%20d%3D%27M22%208C14%200%203%202%204%209C5%2014%2013%2014%2021%2012%27%20stroke%3D%27%23fbeeb8%27%20stroke-width%3D%27.7%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%280%205%29%27%3E%3Cpath%20d%3D%27M22%208C14%200%203%202%204%209C5%2014%2013%2014%2021%2012%27%20stroke%3D%27%237a5c18%27%20stroke-width%3D%273.2%27/%3E%3Cpath%20d%3D%27M22%208C14%200%203%202%204%209C5%2014%2013%2014%2021%2012%27%20stroke%3D%27%23d9b458%27%20stroke-width%3D%272.2%27/%3E%3Cpath%20d%3D%27M22%208C14%200%203%202%204%209C5%2014%2013%2014%2021%2012%27%20stroke%3D%27%23fbeeb8%27%20stroke-width%3D%27.7%27/%3E%3C/g%3E%3C/svg%3E") 0 0/30px 26px repeat-y}
+.page>h3{padding:18px 24px 18px 40px;background:#575654;color:#fff;font-size:28px;font-weight:700;text-align:center;text-transform:uppercase;border-radius:3px 3px 0 0}
+.part{text-align:center;text-transform:uppercase;text-decoration:underline;text-underline-offset:6px;font-size:17px}
+.inside .part:first-child{margin:0 0 16px}
 .inside{padding:24px clamp(18px,2.4vw,32px) 30px 42px}
 .page table{margin-top:20px;border:1.5px solid var(--ink)}
 .page tbody tr{border:0;border-bottom:1px solid #8b9790}
@@ -213,10 +219,7 @@ body>footer .wrap{padding-block:clamp(64px,7vw,104px) 40px}
   .sums dl{order:2;font-variant-numeric:tabular-nums}
   .sheet{height:480px;padding-top:84px;padding-left:calc(100% - var(--right))}
   .caption{padding-bottom:28px}
-  .journal .intro,.spread{grid-template-columns:minmax(0,1fr);row-gap:36px}
-  .journal .intro{row-gap:10px}
-  .cover{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:36px;align-items:end}
-  .book{--t:36px}
+  .product{grid-template-columns:minmax(0,1fr)}
   .titleblock{grid-template-columns:auto 1fr}
 }
 @media (max-width:620px){
@@ -235,9 +238,6 @@ body>footer .wrap{padding-block:clamp(64px,7vw,104px) 40px}
   .consult fieldset{padding-inline:14px}
   .rules li{grid-template-columns:34px minmax(0,1fr)}
   .rules li p{grid-column:2;margin-top:4px;font-size:17px}
-  .cover{grid-template-columns:minmax(0,1fr);gap:8px}
-  .book{--t:30px;width:min(100% - 56px,300px);transform:perspective(1400px) rotateY(18deg)}
-  blockquote{margin:0}
   .page tbody tr{display:grid;padding:8px 0 4px}
   .page tbody th,.page tbody td{width:auto;padding:0 10px;font-size:17px}
   .page [role=radiogroup]{max-width:300px;margin-left:-4px}

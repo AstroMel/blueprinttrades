@@ -131,28 +131,40 @@
   </ol>
 </section>
 
-<section class="print journal" id="journal">
+<section class="journal" id="journal">
   <div class="wrap">
-    <div class="intro">
-      <h2>Trading Journal</h2>
-      <p>One page per trade: what you took, why you took it, and how well you followed your plan. Sold on its own, separately from the lessons.</p>
-    </div>
-    <div class="spread">
-      <div class="cover">
-        <div class="book">
-          <div class="back" aria-hidden="true"></div>
-          <div class="leaves" aria-hidden="true"></div>
-          <div class="spine" aria-hidden="true"><span>Trading Journal</span></div>
-          <img src="images/journal-cover.webp" width="900" height="1254" loading="lazy" alt="Cover of the Trading Journal: a bull and a bear facing each other over a candlestick chart, with the line “Master yourself, to master the market.”">
-        </div>
+    <div class="product">
+      <div class="gallery">
+        <img id="shot" src="images/journal-studio.jpg" width="1800" height="1200" alt="Two copies of the Trading Journal, spiral bound, on a green surface">
+        <div class="thumbs"><a href="images/journal-studio.jpg" data-alt="Two copies of the Trading Journal, spiral bound, on a green surface" aria-current="true"><img src="images/journal-studio.jpg" width="1800" height="1200" loading="lazy" alt="Two copies of the Trading Journal, spiral bound, on a green surface"></a><a href="images/journal-open.jpg" data-alt="The journal open flat, showing two Trade Analysis pages joined by a gold spiral"><img src="images/journal-open.jpg" width="1800" height="1200" loading="lazy" alt="The journal open flat, showing two Trade Analysis pages joined by a gold spiral"></a><a href="images/journal-scoring.jpg" data-alt="Close view of the Trade Analysis page: trade details and the 1 to 5 scoring table"><img src="images/journal-scoring.jpg" width="1800" height="1200" loading="lazy" alt="Close view of the Trade Analysis page: trade details and the 1 to 5 scoring table"></a><a href="images/journal-check.jpg" data-alt="Close view of the psychology and discipline questions and the chart box"><img src="images/journal-check.jpg" width="1800" height="1200" loading="lazy" alt="Close view of the psychology and discipline questions and the chart box"></a><a href="images/journal-closed.jpg" data-alt="The front cover of the Trading Journal with its gold spiral"><img src="images/journal-closed.jpg" width="1800" height="1200" loading="lazy" alt="The front cover of the Trading Journal with its gold spiral"></a></div>
+      </div>
+      <div class="details">
+        <h2>Trading Journal</h2>
+        <p>One page per trade: what you took, why you took it, and how well you followed your plan. Sold on its own, separately from the lessons.</p>
+        <p class="status">Coming soon</p>
+        <h3>On every trade page</h3>
+        <ul>
+          <li>Ticker, call or put, entry, exit and profit or loss</li>
+          <li>Trade catalyst, timeframe, time opened and closed</li>
+          <li>A 1–5 score in six categories, with room for notes</li>
+          <li>Four psychology and discipline questions</li>
+          <li>A box for the chart at entry and exit</li>
+        </ul>
+        <p class="bound">Spiral bound with gold wire.</p>
         <blockquote>
           <p>“I won’t promise you profitability, no one can.”</p>
           <footer>From the back cover</footer>
         </blockquote>
       </div>
+    </div>
+    <div class="try">
+      <div class="intro">
+        <h2>Try the trade page</h2>
+      </div>
       <form class="page" id="score">
         <h3>Trade analysis</h3>
         <div class="inside">
+          <h4 class="part">Scoring system (1–5 scale)</h4>
           <p>This is the scoring from the journal’s trade page. Try it on your last trade, from 1 to 5. This page doesn’t save your answers.</p>
           <table>
             <thead class="sr"><tr><th scope="col">Category</th><th scope="col">Score</th></tr></thead>
@@ -167,11 +179,11 @@
           </table>
           <p class="total" role="status"><span>Total score</span> <b id="total">&nbsp;</b> <span>/ 30</span> <strong id="grade"></strong></p>
           <p class="key">26–30 is an A, 20–25 a B, 14–19 a C. Below 14 needs improvement.</p>
-          <h4>Then four questions</h4>
+          <h4 class="part">Psychology &amp; discipline check</h4>
           <ul>
             <li><label><span>Did I follow my trading plan?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
             <li><label><span>Did emotions influence decisions?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
-            <li><label><span>Did I respect stop-loss and risk rules?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
+            <li><label><span>Did I respect stop-loss / risk rules?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
             <li><label><span>What can be improved next trade?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
           </ul>
         </div>
@@ -218,5 +230,6 @@
 <script src="plan.js" defer></script>
 <script src="score.js" defer></script>
 <script src="consult.js" defer></script>
+<script src="gallery.js" defer></script>
 </body>
 </html>
