@@ -1,5 +1,5 @@
 /* Landing animation: the journal opens in 3D and freedom pours out of it: light, doves,
-   women, mansions, money stacks, lingerie stickers, doves and glitter. One clock drives
+   women, exotic cars, mansions, money stacks, lingerie stickers, doves and glitter. One clock drives
    the cover, the pages and the flight, so they stay in step. */
 (() => {
   const scene = document.getElementById("scene");
@@ -206,6 +206,74 @@
     c.beginPath(); c.arc(110, 55, 6, 0, TAU); c.fill(); c.stroke();
   }));
 
+  /* ---------- exotic cars: original low-slung designs, side on, nose to the right ---------- */
+  const BODIES = {
+    wedge: {
+      shell: "M20 108L16 78L30 66L94 58Q138 34 168 33L200 34Q224 46 250 66Q306 74 344 98L340 112",
+      glass: "M122 58Q148 39 170 39L198 40Q218 50 236 66Z",
+      wing: "M36 68L30 46L42 46L52 66ZM10 40L68 45L66 52L14 50Z",
+    },
+    hyper: {
+      shell: "M20 108C10 70 40 54 88 58C112 58 130 32 176 32C214 32 232 56 250 68C268 58 302 60 320 78C342 88 352 100 344 112",
+      glass: "M124 60C140 42 154 38 176 38C204 38 220 52 236 67Z",
+    },
+    spider: {
+      shell: "M20 108L20 76Q48 58 90 64Q112 42 136 66L196 68L218 42Q226 38 232 44L252 66Q326 78 346 102L340 112",
+      glass: "M204 66L221 46L227 46L244 66Z",
+    },
+  };
+  const PAINTS = {
+    red: ["#ffb0a8", "#e3152e", "#640410"], emerald: ["#b6ffd4", "#10b257", "#033f1c"],
+    pink: ["#ffdcef", "#ff479f", "#85084a"], gold: ["#fff5c4", "#e9b325", "#6e4804"],
+    lilac: ["#f0e2ff", "#a866ee", "#411d80"], pearl: ["#ffffff", "#dde3ea", "#737c88"],
+  };
+  function supercar([body, colour]) {
+    const form = BODIES[body], [light, base, dark] = PAINTS[colour];
+    return sprite(760, 320, c => {
+      c.scale(2, 2);
+      c.translate(10, 14);
+      // the outline, closed along the bottom with a cut-out for each wheel
+      const shell = new Path2D(form.shell + "L318 112A36 36 0 0 0 246 112L114 112A36 36 0 0 0 42 112L22 110Z");
+      const fill = (d, color) => { c.fillStyle = color; c.fill(new Path2D(d)); };
+      const stroke = (d, color, width) => { c.strokeStyle = color; c.lineWidth = width; c.stroke(new Path2D(d)); };
+      c.lineCap = c.lineJoin = "round";
+      if (form.wing) fill(form.wing, dark);
+      c.fillStyle = down(c, 32, 116, light, base, base, dark);
+      c.fill(shell);
+      c.save();
+      c.clip(shell);
+      fill("M10 84Q120 70 210 76T352 92L352 97Q260 84 190 85T10 95Z", "rgba(255,255,255,.5)");    // gloss
+      fill("M10 101Q180 92 352 106L352 120L10 120Z", "rgba(0,0,0,.32)");
+      c.restore();
+      c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 1.6; c.stroke(shell);
+      c.fillStyle = down(c, 36, 68, "#9fc6e8", "#1b2b44", "#05080f");
+      c.fill(new Path2D(form.glass));
+      stroke(form.glass, "#05070b", 2.5);
+      fill("M160 63L184 42L192 42L170 64Z", "rgba(255,255,255,.35)");
+      fill("M108 76L152 74Q140 86 130 100L104 97Z", "#14080c");                                    // side intake
+      stroke("M112 83L140 82M110 90L134 90", "rgba(255,255,255,.22)", 1.5);
+      stroke("M160 70Q166 92 150 107L232 107Q244 92 240 72", "rgba(0,0,0,.35)", 1.6);              // door
+      stroke("M176 79L192 79", "rgba(255,255,255,.8)", 2.4);
+      fill("M232 62L246 56L252 64L238 67Z", dark);                                                // mirror
+      fill("M306 82Q326 84 338 93L314 92Z", "#fffbe0");                                           // headlight
+      fill("M17 79L34 75L35 81L18 86Z", "#ff3b30");
+      fill("M300 110L350 108L346 116L302 116ZM114 108L246 108L244 116L116 116Z", "#0a0a0c");
+      for (const x of [78, 282]) {
+        const disc = (r, color) => { c.fillStyle = color; c.beginPath(); c.arc(x, 112, r, 0, TAU); c.fill(); };
+        disc(32, "#08080a"); disc(27, "#1c1c21"); disc(22, down(c, 90, 134, "#ffffff", "#aeb4bd", "#4a4f58"));
+        disc(18, "#101014");
+        c.fillStyle = "#e01b2f"; c.beginPath(); c.arc(x, 112, 17, 3.5, 4.6); c.arc(x, 112, 9, 4.6, 3.5, true); c.fill();
+        c.strokeStyle = down(c, 92, 132, "#ffffff", "#c9ced6", "#6b707a"); c.lineWidth = 3.2;
+        for (let i = 0; i < 5; i++) for (const off of [-.13, .13]) {
+          const a = i * TAU / 5 + off;
+          c.beginPath(); c.moveTo(x, 112); c.lineTo(x + Math.cos(a + off) * 20, 112 + Math.sin(a + off) * 20); c.stroke();
+        }
+        disc(5, "#d9dde3"); disc(2, "#30343b");
+      }
+    });
+  }
+  const garage = [["wedge", "red"], ["hyper", "lilac"], ["spider", "pink"], ["wedge", "emerald"], ["hyper", "gold"], ["spider", "pearl"]].map(supercar);
+
   const stacks = [1, 2, 3, 4, 5, 6].map(n => art(`stack-${n}`));
   const hand = art("hand");
   const stickers = [...[1, 2, 3].map(n => art(`sticker-${n}`)), ...thongs];
@@ -279,6 +347,7 @@
   const homes = flock(5, 1.9, 7.4, 3.8);
   const money = flock(22, 1.6, 7.9, 2.9);
   const hands = flock(2, 2.4, 7.4, 3.2);
+  const motors = flock(6, 1.8, 7.6, 3.4);
   const jumpers = flock(7, 1.7, 7.7, 3.6);
   const lace = flock(11, 1.8, 7.9, 3.1);
   const doves = flock(8, 1.9, 7.6, 3);
@@ -336,6 +405,31 @@
     }
   }
 
+  // cars shoot out nose first, level off and drive away, trailing glitter; half pass in front
+  function drive(t, layer) {
+    for (const [n, u, alpha] of flying(motors, t)) {
+      if (n.i % 2 !== layer) continue;
+      const reach = [1.25, 1.35, 1.7, .75, .7, 1.55][n.i], rise = [.02, .3, .72, .9, .14, .48][n.i];
+      const wide = W * (.24 + .5 * ease(clamp(u / .7)));
+      const spot = v => {
+        const [x, y] = path(n, v, reach, rise);
+        return [Math.max(wide * .5, Math.min(width - wide * .5, x)), y];
+      };
+      const [x, y] = spot(u);
+      for (let i = 1; i <= 7; i++) {                                    // glitter off the back wheels
+        const [px, py] = spot(Math.max(0, u - i * .028));
+        spark(px - n.side * wide * .3 + (rand(n.i, i) - .5) * wide * .2, py + wide * .08 + (rand(n.i, i + 9) - .5) * wide * .18,
+          wide * .09 * (1 - i / 9) * (.5 + .5 * Math.abs(Math.sin(t * 11 + i))), (n.i + i) % 5, alpha * (1 - i / 9));
+      }
+      ctx.save();
+      ctx.shadowColor = "rgba(255,226,160,.75)";
+      ctx.shadowBlur = 18 * ratio;
+      put(garage[n.i], x, y, wide, -n.side * .3 * clamp(1 - u * 1.7) + n.side * Math.sin(t * 3 + n.i) * .04, alpha, n.side);
+      ctx.restore();
+      shine(x, y, wide * .9, t, n.i + 29, alpha);
+    }
+  }
+
   function draw(t, open) {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
@@ -376,6 +470,7 @@
     }
 
     cash(t, 0);
+    drive(t, 0);
 
     // the women jump out: a fast spring from the spine, stretched, then a float
     for (const [n, u, alpha] of flying(jumpers, t)) {
@@ -403,6 +498,7 @@
     }
 
     cash(t, 1);
+    drive(t, 1);
 
     for (const [n, u, alpha] of flying(hands, t)) {
       if (!ready(hand)) continue;
@@ -473,7 +569,7 @@
     if (still.matches) {             // one still picture: open, everyone in the air
       scene.removeAttribute("role");
       scene.removeAttribute("tabindex");
-      scene.setAttribute("aria-label", "The Trading Journal open, with women, mansions, stacks of money, lingerie, doves and glitter flying out of it");
+      scene.setAttribute("aria-label", "The Trading Journal open, with women, exotic cars, mansions, stacks of money, lingerie, doves and glitter flying out of it");
       render(6);
       return;
     }
