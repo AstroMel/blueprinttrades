@@ -70,8 +70,9 @@ a:hover{text-decoration-thickness:2px}
 
 /* Landing: the journal opening in 3D, money streaming out. No background of its own.
    journal3d.js moves it; without the script it shows the closed book. */
-.opening{position:relative}
-.scene{--w:clamp(150px,min(23vw,34svh),320px);--h:calc(var(--w) * 1.394);--ring:calc(var(--h) / 18);position:relative;height:clamp(400px,calc(100svh - 260px),760px);perspective:1500px;perspective-origin:50% 64%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stage{display:flex;flex-direction:column;min-height:calc(100svh - 40px)}
+.opening{position:relative;display:flex;flex-direction:column;flex:1}
+.scene{--w:clamp(150px,min(23vw,34svh),320px);--h:calc(var(--w) * 1.394);--ring:calc(var(--h) / 18);position:relative;flex:1;min-height:400px;perspective:1500px;perspective-origin:50% 64%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .scene:focus-visible{outline-offset:-6px}
 .book3d,.money{position:absolute;left:50%;top:64%;width:0;height:0}
 .book3d{transform-style:preserve-3d;transform:translateX(calc(var(--w) / -2)) rotateX(16deg) rotateY(-20deg) rotateZ(-3deg)}
@@ -93,7 +94,13 @@ a:hover{text-decoration-thickness:2px}
 .money{pointer-events:none}
 .bill{position:absolute;left:calc(var(--w) * -.13);top:calc(var(--w) * -.061);width:calc(var(--w) * .26);height:calc(var(--w) * .122);border-radius:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56'%3E%3Crect width='120' height='56' rx='6' fill='%23178a45'/%3E%3Crect x='6' y='6' width='108' height='44' rx='3' fill='none' stroke='%23d6fbe3' stroke-width='2'/%3E%3Ccircle cx='60' cy='28' r='17' fill='%23d6fbe3'/%3E%3Cg font-family='Georgia,serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='60' y='38' font-size='28' fill='%230f5c30'%3E$%3C/text%3E%3Cg font-size='15' fill='%23d6fbe3'%3E%3Ctext x='19' y='24'%3E$%3C/text%3E%3Ctext x='101' y='43'%3E$%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/100% 100%;box-shadow:0 6px 14px #0008;opacity:0;will-change:transform,opacity}
 .bill.pale{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56'%3E%3Crect width='120' height='56' rx='6' fill='%2327b85a'/%3E%3Crect x='6' y='6' width='108' height='44' rx='3' fill='none' stroke='%23d6fbe3' stroke-width='2'/%3E%3Ccircle cx='60' cy='28' r='17' fill='%23d6fbe3'/%3E%3Cg font-family='Georgia,serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='60' y='38' font-size='28' fill='%230f5c30'%3E$%3C/text%3E%3Cg font-size='15' fill='%23d6fbe3'%3E%3Ctext x='19' y='24'%3E$%3C/text%3E%3Ctext x='101' y='43'%3E$%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
-@media (max-width:620px){.scene{--w:min(45vw,30svh);height:clamp(340px,52svh,460px)}}
+@media (max-width:620px){.scene{--w:min(45vw,30svh);min-height:360px}.book3d,.money{top:58%}.scene{perspective-origin:50% 58%}}
+
+/* Booking: its own deep green band under a bright rule, apart from the black landing */
+.booking{overflow:clip;border-top:4px solid var(--green);background:#0d3d27;color:var(--chalk)}
+.booking .hero{padding-top:52px}
+.booking .book .intro p{color:#cfe0d6}
+@media (max-width:1040px){.booking .hero{padding-top:30px}}
 
 /* Sections on paper */
 section.wrap{padding-top:clamp(72px,8vw,120px)}
