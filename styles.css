@@ -223,6 +223,10 @@ body>footer .wrap{padding-block:clamp(64px,7vw,104px) 40px}
 .titleblock .notice{max-width:none;border-left:1px solid var(--green);font-size:16px}
 .notice p+p{margin-top:10px}
 .titleblock .brand{align-items:center}
+.policies{margin:24px 0}
+.policies h3{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.policies ul{margin:0;padding:0;list-style:none}
+.policies li{line-height:2}
 
 @media (max-width:1200px){.hero{grid-template-rows:minmax(390px,auto) 470px}}
 @media (max-width:1040px){
