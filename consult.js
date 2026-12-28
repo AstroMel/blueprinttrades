@@ -17,6 +17,42 @@ function syncReferral() {
 
 const checked = name => [...form.querySelectorAll(`input[name=${name}]:checked`)].map(box => box.value);
 
+// The date calendar: Monday to Thursday, from tomorrow (Eastern time) for 60 days.
+function buildCalendar() {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+  const [year, month, day] = today.split("-").map(Number);
+  const name = (date, options) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...options }).format(date);
+  const open = [];
+  for (let ahead = 1; ahead <= 60; ahead++) {
+    const date = new Date(Date.UTC(year, month - 1, day + ahead));
+    if (date.getUTCDay() >= 1 && date.getUTCDay() <= 4) open.push(date);
+  }
+  const months = [...new Set(open.map(date => date.getUTCFullYear() * 12 + date.getUTCMonth()))];
+  const grids = months.map((key, i) => {
+    const first = new Date(Date.UTC(Math.floor(key / 12), key % 12, 1));
+    const days = new Date(Date.UTC(Math.floor(key / 12), key % 12 + 1, 0)).getUTCDate();
+    let cells = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(d => `<i aria-hidden="true">${d}</i>`).join("");
+    cells += "<s></s>".repeat(first.getUTCDay());
+    for (let n = 1; n <= days; n++) {
+      const date = open.find(d => d.getUTCDate() === n && d.getUTCMonth() === key % 12);
+      if (!date) { cells += `<s>${n}</s>`; continue; }
+      const full = name(date, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+      cells += `<label class="opt"><input type="radio" name="date" value="${full}" aria-label="${full}" required><span>${n}</span></label>`;
+    }
+    return `<div class="month"${i ? " hidden" : ""}>
+      <div class="month-head">
+        <button type="button" data-go="${i - 1}" aria-label="Previous month"${i ? "" : " disabled"}>‹</button>
+        <b>${name(first, { month: "long", year: "numeric" })}</b>
+        <button type="button" data-go="${i + 1}" aria-label="Next month"${i < months.length - 1 ? "" : " disabled"}>›</button>
+      </div>
+      <div class="days">${cells}</div>
+    </div>`;
+  });
+  $("calendar").innerHTML = grids.join("");
+}
+
+const showMonth = index => [...$("calendar").children].forEach((month, i) => month.hidden = i !== index);
+
 // Tick-box groups: at least one, and no more than three kinds of help.
 function checkGroups() {
   const help = form.querySelector("input[name=help]");
@@ -50,7 +86,11 @@ function valid(step) {
   syncReferral();
   checkGroups();
   const bad = [...step.querySelectorAll("input, select, textarea")].find(el => !el.checkValidity());
-  if (bad) bad.reportValidity();
+  if (bad) {
+    // A date in a hidden month can't show its message, so bring the first month back.
+    if (bad.name === "date") showMonth(0);
+    bad.reportValidity();
+  }
   return !bad;
 }
 
@@ -61,7 +101,8 @@ const LABELS = [
   ["check_size", "Sizing question (shares)"], ["check_gap", "Gap question"],
   ["problem", "Biggest problem"], ["recent", "Recent trade"], ["goal", "Wants from the meeting"],
   ["first_name", "First name"], ["surname", "Surname"], ["email", "Email"], ["phone", "Phone"],
-  ["found", "Found the page through"], ["referrer", "Referred by"], ["times", "Best times"],
+  ["found", "Found the page through"], ["referrer", "Referred by"],
+  ["date", "Requested date"], ["slot", "Requested time (Eastern)"],
 ];
 const MANY = new Set(["help", "markets"]);
 
@@ -109,6 +150,11 @@ form.addEventListener("keydown", e => {
 form.addEventListener("input", () => { syncReferral(); checkGroups(); });
 field("found").addEventListener("change", syncReferral);
 
+$("calendar").addEventListener("click", e => {
+  const button = e.target.closest("button[data-go]");
+  if (button) showMonth(Number(button.dataset.go));
+});
+
 $("copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(message.value);
@@ -119,6 +165,7 @@ $("copy").addEventListener("click", async () => {
   }
 });
 
+buildCalendar();
 syncReferral();
 showScreen(0, false);
 }
