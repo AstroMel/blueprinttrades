@@ -81,7 +81,7 @@ function prepare() {
   // Some mail apps cut off very long links, so long requests are pasted instead.
   const long = body.length > 1800;
   $("long").hidden = !long;
-  $("mail").href = `mailto:hello@blueprinttrades.com?subject=${subject}` + (long ? "" : `&body=${body}`);
+  $("mail").href = `mailto:contact@blueprinttrades.com?subject=${subject}` + (long ? "" : `&body=${body}`);
   copied.textContent = "";
   showScreen("send");
 }
