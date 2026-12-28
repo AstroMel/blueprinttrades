@@ -9,7 +9,7 @@
 <link rel="icon" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_NFk3zj5ek0MFEx");whop.track("page");</script>
 </head>
 <body>
@@ -25,9 +25,20 @@
 </svg>
 
 <div class="print stage">
+  <div class="tape" role="region" aria-label="Stock quotes, delayed">
+    <p class="when"><b id="clock">Eastern Time</b></p>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+      {"symbols":[{"proName":"NASDAQ:NVDA","title":"NVDA"},{"proName":"NASDAQ:TSLA","title":"TSLA"},{"proName":"NASDAQ:COIN","title":"COIN"},{"proName":"NASDAQ:AAPL","title":"AAPL"},{"proName":"NASDAQ:HOOD","title":"HOOD"},{"proName":"NASDAQ:COST","title":"COST"},{"proName":"NYSE:HIMS","title":"HIMS"},{"proName":"NYSE:DIS","title":"DIS"},{"proName":"NYSE:BAC","title":"BAC"},{"proName":"NYSE:RDDT","title":"RDDT"},{"proName":"NASDAQ:ADBE","title":"ADBE"},{"proName":"NYSE:CVNA","title":"CVNA"},{"proName":"NYSE:UNH","title":"UNH"},{"proName":"NASDAQ:SHOP","title":"SHOP"},{"proName":"NYSE:TGT","title":"TGT"},{"proName":"NYSE:SPOT","title":"SPOT"},{"proName":"NYSE:DELL","title":"DELL"},{"proName":"NYSE:MA","title":"MA"},{"proName":"NASDAQ:MU","title":"MU"},{"proName":"NASDAQ:AFRM","title":"AFRM"},{"proName":"AMEX:SPY","title":"SPY"},{"proName":"NASDAQ:NFLX","title":"NFLX"},{"proName":"NASDAQ:GOOG","title":"GOOG"},{"proName":"NYSE:PINS","title":"PINS"},{"proName":"NASDAQ:ANT","title":"ANT"},{"proName":"NYSE:CPRI","title":"CPRI"}],"showSymbolLogo":false,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"en"}
+      </script>
+      <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Quotes by TradingView</a></div>
+    </div>
+  </div>
+
   <header class="wrap top">
     <a class="brand" href="/" aria-label="Blueprint Trades, home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><svg class="wordmark" aria-hidden="true"><use href="#wordmark"/></svg></a>
-    <nav aria-label="Main"><a href="#consult">Consultation</a><a href="#journal">Journal</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Main"><a href="#journal">Journal</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main id="main">
@@ -35,7 +46,6 @@
     <div class="pitch">
       <h1>Plan the trade before you place it.</h1>
       <p>Trading consultations on reading charts, sizing risk and keeping a written plan.</p>
-      <a class="button" href="#consult">Book a consultation</a>
     </div>
 
     <section class="book" id="consult">
@@ -77,7 +87,7 @@
       <p class="lede">We use your answers to prepare, and to decide whether a consultation suits you.</p>
       <div class="two"><label class="field"><span>First name</span><input name="first_name" autocomplete="given-name" required pattern=".*\S.*" maxlength="60"></label><label class="field"><span>Surname</span><input name="surname" autocomplete="family-name" required pattern=".*\S.*" maxlength="60"></label><label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="150"></label><label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required pattern="(?:\D*\d){7,}\D*" title="Enter a phone number with at least 7 digits" maxlength="30"></label><label class="field full"><span>Where did you find this page?</span><select name="found" required><option value="">Choose one</option><option>YouTube</option><option>Instagram</option><option>Twitch</option><option>Kick</option><option>Google search</option><option>Referral</option><option>Other</option></select></label><label class="field full" id="referral" hidden><span>Who referred you?</span><input name="referrer" required disabled pattern=".*\S.*" maxlength="100"></label></div><fieldset><legend>Pick a date</legend><p class="help">Monday to Thursday. We’ll confirm by email.</p><div class="cal" id="calendar"></div></fieldset><fieldset><legend>Pick a time</legend><p class="help">30 minutes, Eastern time.</p><div class="pills"><label class="opt"><input type="radio" name="slot" value="12:00–12:30 PM" required><span><b>12:00–12:30 PM</b></span></label><label class="opt"><input type="radio" name="slot" value="12:30–1:00 PM" required><span><b>12:30–1:00 PM</b></span></label><label class="opt"><input type="radio" name="slot" value="1:00–1:30 PM" required><span><b>1:00–1:30 PM</b></span></label><label class="opt"><input type="radio" name="slot" value="1:30–2:00 PM" required><span><b>1:30–2:00 PM</b></span></label></div></fieldset><label class="agree"><input type="checkbox" name="agree" required><span>I understand consultations are education, not financial advice.</span></label><label class="agree"><input type="checkbox" name="terms" required><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a>.</span></label><p class="form-legal">Read our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
     </div>
-    <button type="button" class="button next" id="next">Continue</button>
+    <button type="button" class="button next" id="next">Book a consultation</button>
     <div class="stopped" id="stopped" hidden>
       <h3 tabindex="-1">Not quite yet</h3>
       <p class="lede">Consultations are built around trades you’ve already placed. Start with the <a href="#score">trade page</a>, then come back after your first real trades.</p>
@@ -177,7 +187,8 @@
   </div>
 </footer>
 <script src="score.js" defer></script>
-<script src="consult.js?v=3" defer></script>
+<script src="consult.js?v=4" defer></script>
 <script src="gallery.js" defer></script>
+<script src="clock.js" defer></script>
 </body>
 </html>

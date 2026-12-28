@@ -73,7 +73,7 @@ function showScreen(screen, move = true) {
     back.hidden = at === 0;
     $("progress").value = at + 1;
     $("count").textContent = `${at + 1} of ${steps.length}`;
-    next.textContent = at === steps.length - 1 ? "Review and send" : "Continue";
+    next.textContent = at === 0 ? "Book a consultation" : at === steps.length - 1 ? "Review and send" : "Continue";
   }
   if (!move) return;
   const heading = (asking ? steps[screen] : $(screen)).querySelector("h3");
