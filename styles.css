@@ -60,7 +60,7 @@ a:hover{text-decoration-thickness:2px}
     linear-gradient(#2bd4641c 1px,#0000 1px) 0 92px/32px 32px,
     linear-gradient(90deg,#2bd4641c 1px,#0000 1px) calc(50% + 49px) 0/32px 32px,
     var(--ground)}
-.hero{--right:460px;display:grid;grid-template-columns:minmax(0,1fr) var(--right);align-items:start;column-gap:40px;padding-bottom:56px;min-height:620px}
+.hero{--right:460px;display:grid;grid-template-columns:minmax(0,1fr) var(--right);align-items:start;column-gap:clamp(40px,6vw,96px);padding-bottom:clamp(96px,10vw,144px);min-height:620px}
 .pitch{padding-top:26px}
 .pitch h1{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:clamp(34px,4.9vw,66px);line-height:1.1;letter-spacing:.01em;text-transform:uppercase}
 .pitch h1::after{content:"";display:block;width:88px;height:5px;margin-top:22px;background:var(--green)}
@@ -74,7 +74,7 @@ a:hover{text-decoration-thickness:2px}
 .opening{position:relative;display:flex;flex-direction:column;flex:1}
 .scene{--w:clamp(150px,min(23vw,34svh),320px);--h:calc(var(--w) * 1.394);--ring:calc(var(--h) / 18);position:relative;flex:1;min-height:400px;perspective:1500px;perspective-origin:50% 64%;-webkit-tap-highlight-color:transparent}
 .scene:focus-visible{outline-offset:-6px}
-.book3d,.money{position:absolute;left:50%;top:64%;width:0;height:0}
+.book3d{position:absolute;left:50%;top:64%;width:0;height:0}
 .book3d>*{cursor:pointer}
 .book3d{transform-style:preserve-3d;transform:translateX(calc(var(--w) / -2)) rotateX(16deg) rotateY(-20deg) rotateZ(-3deg)}
 .book3d>*{position:absolute;left:0;top:calc(var(--h) / -2);width:var(--w);height:var(--h)}
@@ -92,16 +92,14 @@ a:hover{text-decoration-thickness:2px}
 .face.front::after{left:2.6%}
 .face.rear::after{right:2.6%}
 .book3d>.wire{left:calc(var(--w) * -.056);width:calc(var(--w) * .11);transform:translateZ(7px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M6 15Q30 9 54 11M6 29Q30 23 54 25' stroke='%236e521c' stroke-width='9'/%3E%3Cpath d='M6 15Q30 9 54 11M6 29Q30 23 54 25' stroke='%23d9b456' stroke-width='6'/%3E%3Cpath d='M9 13Q30 8 51 10M9 27Q30 22 51 24' stroke='%23f7e2a0' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") top/100% var(--ring) repeat-y}
-.money{pointer-events:none}
-.bill{position:absolute;left:calc(var(--w) * -.13);top:calc(var(--w) * -.061);width:calc(var(--w) * .26);height:calc(var(--w) * .122);border-radius:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56'%3E%3Crect width='120' height='56' rx='6' fill='%23178a45'/%3E%3Crect x='6' y='6' width='108' height='44' rx='3' fill='none' stroke='%23d6fbe3' stroke-width='2'/%3E%3Ccircle cx='60' cy='28' r='17' fill='%23d6fbe3'/%3E%3Cg font-family='Georgia,serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='60' y='38' font-size='28' fill='%230f5c30'%3E$%3C/text%3E%3Cg font-size='15' fill='%23d6fbe3'%3E%3Ctext x='19' y='24'%3E$%3C/text%3E%3Ctext x='101' y='43'%3E$%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/100% 100%;box-shadow:0 6px 14px #0008;opacity:0;will-change:transform,opacity}
-.bill.pale{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56'%3E%3Crect width='120' height='56' rx='6' fill='%2327b85a'/%3E%3Crect x='6' y='6' width='108' height='44' rx='3' fill='none' stroke='%23d6fbe3' stroke-width='2'/%3E%3Ccircle cx='60' cy='28' r='17' fill='%23d6fbe3'/%3E%3Cg font-family='Georgia,serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='60' y='38' font-size='28' fill='%230f5c30'%3E$%3C/text%3E%3Cg font-size='15' fill='%23d6fbe3'%3E%3Ctext x='19' y='24'%3E$%3C/text%3E%3Ctext x='101' y='43'%3E$%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
-@media (max-width:620px){.scene{--w:min(45vw,30svh);min-height:360px}.book3d,.money{top:58%}.scene{perspective-origin:50% 58%}}
+.flight{position:absolute;left:0;top:-130px;width:100%;height:calc(100% + 130px);pointer-events:none}
+@media (max-width:620px){.scene{--w:min(45vw,30svh);min-height:360px}.book3d{top:58%}.scene{perspective-origin:50% 58%}}
 
 /* Booking: its own deep green band under a bright rule, apart from the black landing */
 .booking{overflow:clip;border-top:4px solid var(--green);background:#0d3d27;color:var(--chalk)}
-.booking .hero{padding-top:52px}
+.booking .hero{padding-top:clamp(96px,10vw,144px)}
 .booking .book .intro p{color:#cfe0d6}
-@media (max-width:1040px){.booking .hero{padding-top:30px}}
+@media (max-width:1040px){.booking .hero{padding-top:72px}}
 .pitch .chart{display:block;width:100%;max-width:520px;height:auto;margin-top:28px;font-size:14px;font-weight:600}
 .chart path{fill:none;stroke-width:1.6}
 .chart .grid{stroke:#ffffff17;stroke-width:1}
@@ -176,7 +174,7 @@ section.wrap{padding-top:clamp(72px,8vw,120px)}
 
 /* The journal, listed like a product in a shop: photos beside the details */
 .journal{background:#fff;color:var(--ink)}
-.journal .wrap{padding-block:clamp(56px,7vw,104px)}
+.journal .wrap{padding-block:clamp(96px,10vw,144px)}
 .product{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,4vw,60px);align-items:start}
 #shot{display:block;width:100%;height:auto;aspect-ratio:3/2;border:1px solid #e3e6e4}
 .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
@@ -202,7 +200,7 @@ td svg{display:block;width:24px;height:24px;margin-top:1px;color:var(--drawn)}
 
 /* Footer */
 body>footer{margin-top:0}
-body>footer .wrap{padding-block:clamp(64px,7vw,104px) 40px}
+body>footer .wrap{padding-block:clamp(96px,10vw,144px) 40px}
 .titleblock{display:grid;grid-template-columns:28% 1fr;border:1px solid var(--green)}
 .titleblock>*{padding:24px}
 .titleblock .notice{max-width:none;border-left:1px solid var(--green);font-size:16px}
@@ -214,7 +212,7 @@ body>footer .wrap{padding-block:clamp(64px,7vw,104px) 40px}
 .policies li{line-height:2}
 
 @media (max-width:1040px){
-  .hero{grid-template-columns:minmax(0,1fr);row-gap:32px;min-height:0;padding-bottom:40px}
+  .hero{grid-template-columns:minmax(0,1fr);row-gap:56px;min-height:0;padding-bottom:80px}
   .book{width:100%;max-width:560px}
   .product{grid-template-columns:minmax(0,1fr)}
   .titleblock{grid-template-columns:auto 1fr}
