@@ -217,8 +217,7 @@ td svg{display:block;width:24px;height:24px;margin-top:1px;color:var(--drawn)}
 /* Footer */
 body>footer{margin-top:0}
 body>footer .wrap{padding-block:clamp(64px,7vw,104px) 40px}
-.ask p{margin-top:16px;font-size:clamp(20px,2.2vw,28px)}
-.titleblock{display:grid;grid-template-columns:28% 1fr;margin-top:clamp(56px,7vw,104px);border:1px solid var(--green)}
+.titleblock{display:grid;grid-template-columns:28% 1fr;border:1px solid var(--green)}
 .titleblock>*{padding:24px}
 .titleblock .notice{max-width:none;border-left:1px solid var(--green);font-size:16px}
 .notice p+p{margin-top:10px}
