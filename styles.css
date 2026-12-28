@@ -102,6 +102,14 @@ a:hover{text-decoration-thickness:2px}
 .booking .hero{padding-top:52px}
 .booking .book .intro p{color:#cfe0d6}
 @media (max-width:1040px){.booking .hero{padding-top:30px}}
+.pitch .chart{display:block;width:100%;max-width:520px;height:auto;margin-top:28px;font-size:14px;font-weight:600}
+.chart path{fill:none;stroke-width:1.6}
+.chart .grid{stroke:#ffffff17;stroke-width:1}
+.chart .up{fill:var(--green);stroke:var(--green)}
+.chart .down{fill:#0d3d27;stroke:#cfe0d6;stroke-width:1.6}
+.chart .level{stroke:var(--chalk);stroke-dasharray:6 6;opacity:.7}
+.chart .stop{stroke:#ff8a75;opacity:1}
+.chart text{fill:var(--chalk);text-anchor:end}
 
 /* Sections on paper */
 section.wrap{padding-top:clamp(72px,8vw,120px)}
