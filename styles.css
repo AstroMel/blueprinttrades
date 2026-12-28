@@ -261,3 +261,17 @@ body>footer .wrap{padding-block:clamp(96px,10vw,144px) 40px}
 @media (max-width:620px){
   .booking .pitch .chart{flex:none;height:500px}
 }
+
+/* See-through: the chart and the consultation form sit straight on the section's green. */
+.booking .pitch .chart{background:none;border:0;border-radius:0}
+.booking .consult{padding:8px 0 0;background:none;border:0;border-radius:0;box-shadow:none}
+.booking .consult .opt span,.booking .consult textarea,.booking .consult .field input{background:transparent}
+.booking .consult .opt span,.booking .consult textarea,.booking .consult select,.booking .consult .field input{border-color:#2bd46499}
+.booking .consult select{background-color:transparent}
+.booking .consult select option{background:#0d3d27}
+.booking .consult .opt input:checked+span{background:#2bd4642e;border-color:var(--green)}
+.booking .consult .days .opt input:checked+span{background:var(--green)}
+.booking .consult .lede,.booking .consult .help,.booking .consult small,.booking .consult .bar,.booking .consult .days i{color:#cfe0d6}
+.booking .consult .days s{color:#7d9a8b}
+.booking .consult progress,.booking .consult .back,.booking .consult .month-head button{background-color:#ffffff24}
+.booking .consult progress::-webkit-progress-bar{background:#ffffff24}

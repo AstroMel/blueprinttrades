@@ -3,7 +3,7 @@
 {
 const box = document.getElementById("chart");
 const NS = "http://www.w3.org/2000/svg";
-const UP = "#2bd464", DOWN = "#ff6b57", GOLD = "#f5c451", VIOLET = "#b78bff", BLUE = "#53b4ff", MUTED = "#8fa89b";
+const UP = "#2bd464", DOWN = "#ff6b57", GOLD = "#f5c451", VIOLET = "#b78bff", BLUE = "#53b4ff", MUTED = "#c3d6cb";
 
 /* ---------- five-minute candles, the same on every visit ---------- */
 let seed = 4711;
@@ -72,7 +72,7 @@ function draw() {
   text(56, 18, "5 min · made-up data");
   if (!narrow) ["1m", "5m", "15m", "1H", "1D"].forEach((name, i) => {
     const tx = W - 176 + i * 34;
-    if (name === "5m") rect(tx - 13, 6, 26, 17, "#1d4a31", { rx: 4 });
+    if (name === "5m") rect(tx - 13, 6, 26, 17, "#ffffff26", { rx: 4 });
     text(tx, 18, name, name === "5m" ? "#fff" : MUTED, { "text-anchor": "middle" });
   });
   const ohlc = text(10, 36, "");
@@ -83,13 +83,13 @@ function draw() {
 
   // grid: price levels across, half hours down
   for (let p = Math.ceil(low * 4) / 4; p < high; p += .25) {
-    line(0, y(p), right, y(p), "#ffffff0f");
+    line(0, y(p), right, y(p), "#ffffff1a");
     const tagged = [TARGET, ENTRY, STOP, bars[bars.length - 1].c].some(price => Math.abs(y(price) - y(p)) < 14);
     if (!tagged) text(right + 6, y(p) + 4, p.toFixed(2));
   }
   for (let i = 6; i < bars.length + 8; i += narrow ? 12 : 6) {
     if (i < first + 3 || x(i) > right - 14) continue;
-    line(x(i), top, x(i), foot, "#ffffff0d");
+    line(x(i), top, x(i), foot, "#ffffff14");
     text(x(i), H - 6, clock(i), MUTED, { "text-anchor": "middle" });
   }
   line(right, top, right, foot, "#ffffff26");
