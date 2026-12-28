@@ -1,6 +1,6 @@
 /* Landing animation: the journal opens in 3D and freedom pours out of it: light, doves,
-   women in flowing dresses and banknotes. One clock drives the cover, the pages and the
-   flight, so they stay in step. */
+   women, mansions, money stacks, lingerie stickers, doves and glitter. One clock drives
+   the cover, the pages and the flight, so they stay in step. */
 (() => {
   const scene = document.getElementById("scene");
   if (!scene) return;
@@ -21,246 +21,218 @@
   // the same "random" numbers on every visit
   const rand = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 
-  /* ---------- the women: a skeleton per pose, fleshed out with tapered limbs ---------- */
-  // Units: the figure is about 100 tall, facing and travelling to the right.
-  const POSES = [
-    { head: [8,-44], neck: [5,-36], waist: [0,-17], pelvis: [-1,-8],
-      arms: [[[-17,-40], [-29,-52]], [[22,-37], [34,-49]]],
-      legs: [[[-11,13], [-24,29]], [[5,15], [0,39]]] },
-    { head: [11,-41], neck: [8,-33], waist: [0,-15], pelvis: [-2,-7],
-      arms: [[[-13,-29], [-27,-35]], [[21,-37], [30,-50]]],
-      legs: [[[-21,4], [-40,11]], [[18,2], [26,22]]] },
-    { head: [1,-45], neck: [0,-37], waist: [0,-18], pelvis: [1,-9],
-      arms: [[[-14,-47], [-7,-61]], [[14,-45], [18,-60]]],
-      legs: [[[-4,15], [-10,39]], [[10,11], [0,29]]] },
-    { head: [5,-43], neck: [3,-35], waist: [0,-16], pelvis: [-1,-8],
-      arms: [[[-19,-30], [-34,-36]], [[20,-27], [36,-31]]],
-      legs: [[[-13,11], [-27,23]], [[1,15], [-11,36]]] },
+  // Images cut from the supplied pictures. A picture that arrives late redraws a still frame.
+  const art = name => {
+    const img = new Image();
+    img.onload = () => { if (!frame) render(still.matches ? 6 : clock); };
+    img.src = `images/hero/${name}.webp`;
+    return img;
+  };
+  const ready = img => img.complete && img.naturalWidth;
+
+  /* ---------- the women: the jumpsuit's own outline, traced as vector paths ---------- */
+  // About 100 units from collar to hem, centred on x = 0.
+  const SHAPES = {
+    back: new Path2D("M-2.88 0.05L-3.62 0.48L-4.47 1.49L-5.22 2.08L-10.17 4.05L-11.66 4.85L-12.41 5.43L-13.10 6.44L-13.53 7.61L-13.90 9.58L-14.06 14.59L-14.86 20.77L-15.34 23.06L-16.03 24.97L-16.29 26.68L-16.29 28.06L-16.83 33.28L-17.09 39.62L-17.31 41.32L-16.51 41.64L-14.59 41.69L-14.22 41.43L-12.67 33.49L-11.18 27.00L-10.97 24.12L-9.27 16.08L-8.31 19.28L-7.35 23.96L-7.14 25.72L-7.14 27.85L-7.40 29.39L-8.04 31.20L-10.28 35.41L-11.77 39.40L-12.30 41.75L-12.51 44.04L-12.51 47.23L-12.25 50.27L-11.02 56.23L-10.33 60.38L-9.48 69.17L-9.53 71.83L-10.38 75.83L-10.70 78.38L-10.70 81.79L-11.40 91.59L-11.71 98.67L-10.54 98.83L-10.54 99.25L-10.38 99.47L-8.25 99.41L-8.09 99.68L-7.77 99.79L-6.28 99.89L-4.47 99.84L-1.65 98.99L-3.30 81.90L-3.35 78.17L-3.73 74.81L-3.73 72.47L-3.51 70.45L-3.04 68.37L-2.72 65.97L-2.29 56.55L-1.92 52.98L-0.75 47.60L-0.37 47.07L0.11 46.96L0.53 47.34L0.75 47.82L1.54 51.33L2.02 54.15L2.56 62.30L2.61 65.28L2.88 67.68L3.51 70.82L3.73 73.16L3.67 75.03L3.30 78.01L3.25 82.32L2.66 87.91L1.81 99.09L4.58 99.95L9.16 99.84L9.32 99.52L11.45 99.25L11.98 99.04L10.70 83.76L10.65 78.17L10.22 75.19L9.48 71.88L9.42 69.33L9.69 67.04L9.85 63.90L10.38 59.69L10.92 56.44L12.19 50.21L12.51 45.31L12.25 41.75L11.61 39.03L10.38 35.78L7.83 30.83L7.40 29.66L7.08 28.06L7.08 25.61L7.45 22.95L8.47 18.26L9.21 16.03L10.97 24.44L11.08 26.94L12.51 32.96L14.06 40.47L14.22 41.85L14.43 42.07L14.86 42.17L16.51 42.12L17.31 41.85L17.04 39.14L16.77 33.17L16.29 28.81L16.19 26.25L15.81 24.44L15.28 23.00L14.80 20.82L14.00 14.54L13.74 8.84L13.26 6.92L12.73 5.91L12.19 5.27L11.29 4.63L9.85 3.94L5.43 2.24L4.58 1.65L3.19 0.37L2.08 0.11Z"),
+    front: new Path2D("M2.85 0.00L0.46 0.22L-3.23 0.33L-3.83 0.65L-5.13 1.90L-7.79 3.09L-10.88 4.13L-12.08 4.83L-12.79 5.54L-13.33 6.62L-13.76 8.20L-13.93 9.39L-14.03 13.84L-14.79 19.87L-15.23 22.20L-16.26 25.57L-16.48 29.10L-17.07 33.98L-17.40 39.85L-17.67 41.69L-17.62 41.86L-17.13 42.07L-15.23 42.24L-14.74 42.13L-14.47 41.69L-13.98 38.87L-11.21 26.87L-11.05 24.48L-10.34 21.50L-9.31 16.02L-9.20 15.96L-8.50 18.24L-7.57 22.64L-7.19 25.46L-7.25 27.85L-7.52 29.21L-8.12 30.89L-10.50 35.61L-11.26 37.51L-12.35 41.37L-12.73 44.03L-12.73 47.23L-12.51 49.73L-12.08 52.44L-11.05 57.00L-10.34 61.45L-9.53 70.30L-9.64 72.69L-10.29 75.52L-10.72 78.56L-10.78 84.58L-11.97 99.35L-9.96 99.84L-8.17 100.00L-4.64 99.95L-3.50 99.73L-3.12 99.40L-1.76 99.02L-2.47 89.90L-3.23 82.57L-3.28 78.39L-3.72 75.03L-3.72 73.13L-3.50 71.06L-3.01 68.84L-2.63 65.85L-2.20 55.97L-1.93 53.58L-0.73 47.94L-0.57 47.56L-0.03 47.07L0.24 47.07L0.73 47.61L1.98 53.15L2.31 55.92L2.80 66.50L3.12 68.89L3.61 71.01L3.83 73.40L3.77 75.41L3.39 78.56L3.34 82.30L1.66 98.97L2.74 99.24L3.50 99.67L4.70 99.84L8.77 99.73L11.86 99.29L11.48 91.37L10.83 82.41L10.83 78.77L10.40 75.52L9.74 72.69L9.64 70.52L10.45 61.51L11.16 57.00L12.13 52.82L12.57 50.22L12.84 47.23L12.84 44.25L12.35 40.93L11.26 37.19L9.96 34.26L8.39 31.27L7.68 29.32L7.41 28.12L7.30 26.17L7.57 23.40L8.50 18.84L9.36 15.96L10.34 21.01L11.16 24.38L11.43 27.20L13.55 36.48L14.52 41.37L14.85 41.69L16.75 41.69L17.40 41.53L17.67 41.31L17.13 33.33L16.64 29.32L16.42 25.84L16.21 24.76L15.34 22.20L14.85 19.49L14.14 13.84L13.98 8.79L13.44 6.62L12.84 5.48L11.81 4.56L10.67 3.96L8.50 3.31L6.49 2.50L4.70 1.47L3.66 0.22Z"),
+  };
+  // suit: lit, body, shade. hair: root, tip.
+  const LOOKS = [
+    { view: "front", suit: ["#ffffff", "#eef0ea", "#8f948c"], skin: "#f3cfae", hair: ["#3f1a0a", "#b4602c"] },
+    { view: "back", suit: ["#f8efff", "#cfa9ee", "#6d4699"], skin: "#8d5a3b", hair: ["#0e0a09", "#4a2f22"] },
+    { view: "front", suit: ["#ffeaf4", "#ff9ec9", "#a43d70"], skin: "#c28458", hair: ["#1a0f0a", "#6a3b1f"] },
+    { view: "back", suit: ["#ffffff", "#eef0ea", "#8f948c"], skin: "#e9b992", hair: ["#8a5a22", "#ecc27a"] },
+    { view: "front", suit: ["#fff6d2", "#efc45a", "#80560f"], skin: "#8d5a3b", hair: ["#0e0a09", "#5a3526"] },
+    { view: "back", suit: ["#d9ffe7", "#38cf70", "#0a5a2c"], skin: "#f3cfae", hair: ["#5b260c", "#d0773a"] },
+    { view: "front", suit: ["#f8efff", "#cfa9ee", "#6d4699"], skin: "#e9b992", hair: ["#2a160c", "#99603a"] },
   ];
-
-  // Each figure is painted on its own sheet, then laid on the scene with a soft glow.
-  const SHEET = 150;   // units across and down
-  const sheet = document.createElement("canvas");
-  const s = sheet.getContext("2d");
-  let unit = 3;        // sheet pixels per unit
-  const glaze = document.createElement("canvas");
-  const g = glaze.getContext("2d");
-
-  // A limb that narrows from radius ra to rb, round at both ends.
-  function limb(c, a, b, ra, rb) {
-    const dir = Math.atan2(b[1] - a[1], b[0] - a[0]);
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const tilt = Math.acos(Math.max(-1, Math.min(1, (ra - rb) / len)));
+  function sprite(w, h, paint) {
+    const el = document.createElement("canvas");
+    el.width = w; el.height = h;
+    paint(el.getContext("2d"));
+    return el;
+  }
+  const down = (c, y0, y1, ...stops) => {
+    const fill = c.createLinearGradient(0, y0, 0, y1);
+    stops.forEach((color, i) => fill.addColorStop(i / (stops.length - 1), color));
+    return fill;
+  };
+  const poly = (c, fill, pts) => {
+    c.fillStyle = fill;
     c.beginPath();
-    c.arc(a[0], a[1], ra, dir + tilt, dir - tilt + TAU);
-    c.arc(b[0], b[1], rb, dir - tilt, dir + tilt);
+    pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
     c.closePath();
     c.fill();
-  }
+  };
 
-  // Skin, hair (root and tip) and gown (bodice, skirt, hem) for each woman in turn.
-  const LOOKS = [
-    { skin: "#f3cfae", hair: ["#4a1f0c", "#b4602c"], gown: ["#fffdf4", "#d9f7e4", "#2bd464"] },
-    { skin: "#8d5a3b", hair: ["#0e0a09", "#4a2f22"], gown: ["#fff8e1", "#f4d482", "#d9a83a"] },
-    { skin: "#e9b992", hair: ["#8a5a22", "#ecc27a"], gown: ["#fff6f4", "#f6c9d3", "#d2708a"] },
-    { skin: "#c28458", hair: ["#1a0f0a", "#6a3b1f"], gown: ["#f1f6ff", "#aac1f8", "#4a5fd0"] },
-  ];
-
-  // Loose hair or cloth edges: points joined by one smooth curve.
-  function smooth(c, pts) {
-    for (let i = 1; i < pts.length - 1; i++) {
-      c.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i+1][0]) / 2, (pts[i][1] + pts[i+1][1]) / 2);
-    }
-    c.lineTo(...pts[pts.length - 1]);
-  }
-
-  function woman(pose, t, seed) {
-    const sway = (k, amp) => Math.sin(t * 4.2 + seed * 2.1 + k) * amp;
-    const { head, neck, waist, pelvis } = pose;
-    // across the body, square to the spine
-    const ax = pelvis[0] - neck[0], ay = pelvis[1] - neck[1], al = Math.hypot(ax, ay);
-    const nx = ay / al, ny = -ax / al;
-    const side = (p, w) => [p[0] + nx * w, p[1] + ny * w];
-    const along = k => [lerp(neck[0], waist[0], k), lerp(neck[1], waist[1], k)];
-
-    const px = Math.ceil(SHEET * unit);
-    for (const c of [s, g]) {
-      if (c.canvas.width !== px) c.canvas.width = c.canvas.height = px;
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.clearRect(0, 0, px, px);
-    }
-    const place = c => c.setTransform(unit, 0, 0, unit, SHEET / 2 * unit, SHEET * .52 * unit);
-
-    const look = LOOKS[seed % LOOKS.length];
-    const [hx, hy] = head, lean = Math.atan2(head[0] - neck[0], neck[1] - head[1]);
-
-    // long hair streaming behind her
-    place(s);
-    const mane = s.createLinearGradient(hx, hy, hx - 34, hy + 12);
-    mane.addColorStop(0, look.hair[0]); mane.addColorStop(1, look.hair[1]);
-    s.fillStyle = s.strokeStyle = mane;
-    const locks = [[3, -4], [-3, -8.5], [-13, -7], [-25, -2], [-38, 5], [-26, 7.5], [-19, 12], [-29, 20], [-14, 16], [-5, 11], [-1, 4]]
-      .map(([x, y], i) => [hx + x + (x < -6 ? sway(i * .7, -x / 14) : 0), hy + y + (x < -6 ? sway(i * .9 + 1, -x / 9) : 0)]);
-    s.beginPath();
-    s.moveTo(...locks[0]);
-    smooth(s, locks);
-    s.closePath();
-    s.fill();
-    s.lineCap = "round";
-    for (let i = 0; i < 11; i++) {
-      const a = rand(i, seed), b = rand(i, seed + 7), len = 22 + 20 * a;
-      s.lineWidth = .3 + .5 * b;
-      s.beginPath();
-      s.moveTo(hx, hy - 4 + a * 2);
-      s.bezierCurveTo(hx - len * .3, hy - 10 + b * 6 + sway(i * .5, 2), hx - len * .65, hy + 2 + b * 9 + sway(i * .5 + 1.6, 4),
-        hx - len, hy - 3 + b * 22 + sway(i * .5 + 3.2, 5));
-      s.stroke();
-    }
-
-    // the body, painted solid and shaded afterwards so no seams show
-    place(g);
-    g.fillStyle = g.strokeStyle = "#fff";
-    g.lineCap = "round";
-
-    pose.legs.forEach(([knee, foot], i) => {
-      const hip = side(pelvis, i ? 2.6 : -2.6);
-      const k = [knee[0] + sway(i * 2, .8), knee[1]], f = [foot[0] + sway(i * 2 + 1, 1.5), foot[1]];
-      limb(g, hip, k, 3.9, 2);
-      limb(g, k, f, 2.2, .85);
-      const dx = f[0] - k[0], dy = f[1] - k[1], l = Math.hypot(dx, dy);
-      limb(g, f, [f[0] + dx / l * 5.5, f[1] + dy / l * 5.5], 1, .35);
-    });
-
-    pose.arms.forEach(([elbow, hand], i) => {
-      const shoulder = side(along(.2), i ? 5.6 : -5.6);
-      const e = [elbow[0], elbow[1] + sway(i * 3, .9)], h = [hand[0], hand[1] + sway(i * 3 + 1, 1.8)];
-      limb(g, shoulder, e, 2.3, 1.55);
-      limb(g, e, h, 1.6, .85);
-      const dx = h[0] - e[0], dy = h[1] - e[1], l = Math.hypot(dx, dy);
-      limb(g, h, [h[0] + dx / l * 4.2, h[1] + dy / l * 4.2 - .8], .95, .25);
-      limb(g, h, [h[0] + dx / l * 2.2 + 1.2, h[1] + dy / l * 2.2 - 1.6], .55, .2);
-    });
-
-    // torso: shoulders, bust, waist, hips
-    const shape = [[along(.04), 2.4], [along(.2), 6.6], [along(.45), 5], [waist, 3], [pelvis, 5.6]];
-    g.beginPath();
-    g.moveTo(...side(shape[0][0], shape[0][1]));
-    smooth(g, shape.map(([p, w]) => side(p, w)));
-    g.quadraticCurveTo(pelvis[0], pelvis[1] + 6, ...side(pelvis, -5.6));
-    smooth(g, shape.map(([p, w]) => side(p, -w)).reverse());
-    g.closePath();
-    g.fill();
-
-    limb(g, along(.12), [lerp(neck[0], head[0], .7), lerp(neck[1], head[1], .7)], 2.1, 1.7);
-    g.beginPath();
-    g.ellipse(hx, hy, 4, 5.3, lean, 0, TAU);
-    g.fill();
-
-    // warm light from above, shade down one side: what makes her read as solid
-    g.globalCompositeOperation = "source-atop";
-    g.fillStyle = look.skin;
-    g.fillRect(-90, -90, 180, 180);
-    const shade = g.createLinearGradient(-22, 0, 24, 0);
-    shade.addColorStop(0, "#2a0a0099"); shade.addColorStop(.55, "#0000"); shade.addColorStop(1, "#fff2dc99");
-    g.fillStyle = shade;
-    g.fillRect(-90, -90, 180, 180);
-    g.globalCompositeOperation = "source-over";
-
-    s.save();
-    s.setTransform(1, 0, 0, 1, 0, 0);
-    s.drawImage(glaze, 0, 0);
-    s.restore();
-    // hair over the crown
-    s.fillStyle = look.hair[0];
-    s.save();
-    s.translate(hx, hy);
-    s.rotate(lean);
-    s.beginPath();
-    s.moveTo(3.6, -2);
-    s.bezierCurveTo(4, -7.4, -5.6, -7.8, -4.8, 0);
-    s.quadraticCurveTo(-4.6, 4, -2.6, 5);
-    s.quadraticCurveTo(-3.4, -1, -.6, -2.8);
-    s.quadraticCurveTo(1.2, -3.8, 3.6, -2);
-    s.fill();
-    s.restore();
-
-    // a chiffon gown in three sheer layers, rippling as she rises
-    const top = along(.36);
-    const silk = s.createLinearGradient(top[0], top[1], top[0] - 26, top[1] + 62);
-    silk.addColorStop(0, look.gown[0]); silk.addColorStop(.4, look.gown[1]); silk.addColorStop(1, look.gown[2] + "10");
-    s.fillStyle = silk;
-    for (let layer = 0; layer < 3; layer++) {
-      const long = 72 - layer * 9, wide = 48 - layer * 9, drift = -.42 - layer * .07;
-      const hem = [];
-      for (let i = 0; i <= 8; i++) {
-        const q = i / 8 - .5;
-        hem.push([
-          waist[0] + drift * long + q * wide + sway(i * 1.25 + layer * 2, 3.4),
-          waist[1] + long * .86 - q * q * 26 + q * 10 + sway(i * 1.7 + layer, 4.2),
-        ]);
-      }
-      s.globalAlpha = .6 + layer * .12;
-      s.beginPath();
-      s.moveTo(...side(top, -4.6));
-      s.quadraticCurveTo(...side(waist, -3), ...side(waist, -3.4));
-      s.quadraticCurveTo(waist[0] - 14, waist[1] + 12 + sway(layer, 3), ...hem[0]);
-      smooth(s, hem);
-      s.quadraticCurveTo(waist[0] + 3, waist[1] + 18 + sway(layer + 2, 3), ...side(waist, 3.4));
-      s.quadraticCurveTo(...side(waist, 3), ...side(top, 4.6));
-      s.closePath();
-      s.fill();
-    }
-    // bodice over the top of the skirt
-    s.globalAlpha = .96;
-    s.beginPath();
-    s.moveTo(...side(along(.34), 5.2));
-    s.quadraticCurveTo(...side(along(.6), 4.2), ...side(waist, 3.2));
-    s.quadraticCurveTo(...side(pelvis, 4.6), ...side(pelvis, 4.4));
-    s.lineTo(...side(pelvis, -4.4));
-    s.quadraticCurveTo(...side(pelvis, -4.6), ...side(waist, -3.2));
-    s.quadraticCurveTo(...side(along(.6), -4.2), ...side(along(.34), -5.2));
-    s.quadraticCurveTo(...along(.5), ...side(along(.34), 5.2));
-    s.fill();
-    s.globalAlpha = 1;
-  }
-
-  /* ---------- banknotes: drawn once, then flown in strips so they curl ---------- */
-  const note = document.createElement("canvas");
-  note.width = 240; note.height = 104;
-  {
-    const c = note.getContext("2d");
-    const paper = c.createLinearGradient(0, 0, 240, 104);
-    paper.addColorStop(0, "#b9e3bd"); paper.addColorStop(.5, "#86c796"); paper.addColorStop(1, "#a7dab0");
-    c.fillStyle = paper; c.fillRect(0, 0, 240, 104);
-    c.strokeStyle = "#1c5c37"; c.lineWidth = 5; c.strokeRect(7, 7, 226, 90);
-    c.lineWidth = .7;
-    for (let i = 0; i < 26; i++) {            // fine engraved rings
-      c.beginPath(); c.ellipse(120, 52, 34 + (i % 2) * 5, 42, i * Math.PI / 26, 0, TAU); c.stroke();
-    }
-    for (let y = 16; y < 92; y += 6) {
+  const mansion = sprite(360, 250, c => {
+    const stone = down(c, 90, 225, "#fffaf0", "#d9ccb2"), roof = down(c, 30, 110, "#56657f", "#222b40"), gold = "#e3b94f";
+    const pane = (x, y, w, h) => {                       // an arched window, lit from inside
+      c.fillStyle = down(c, y, y + h, "#fff6c4", "#f2a93b");
       c.beginPath();
-      for (let x = 14; x <= 226; x += 4) c.lineTo(x, y + Math.sin(x / 7 + y) * 1.6);
-      c.globalAlpha = .28; c.stroke(); c.globalAlpha = 1;
+      c.moveTo(x, y + h); c.lineTo(x, y + w / 2); c.arc(x + w / 2, y + w / 2, w / 2, Math.PI, TAU); c.lineTo(x + w, y + h);
+      c.fill();
+      c.strokeStyle = "#6b5326"; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = "#6b5326"; c.fillRect(x + w / 2 - .8, y, 1.6, h); c.fillRect(x, y + h / 2, w, 1.6);
+    };
+    for (const x of [20, 250]) {                         // wings
+      poly(c, roof, [[x - 8, 118], [x + 16, 84], [x + 74, 84], [x + 98, 118]]);
+      c.fillStyle = stone; c.fillRect(x, 118, 90, 102);
+      for (let i = 0; i < 3; i++) { pane(x + 9 + i * 28, 128, 16, 32); pane(x + 9 + i * 28, 176, 16, 30); }
+      c.fillStyle = "#b39a6a"; c.fillRect(x + 62, 68, 14, 22);
     }
-    c.fillStyle = "#d8f1d6"; c.beginPath(); c.ellipse(120, 52, 27, 36, 0, 0, TAU); c.fill(); c.stroke();
-    c.fillStyle = "#14492b"; c.textAlign = "center"; c.textBaseline = "middle";
-    c.font = "700 52px Georgia,serif"; c.fillText("$", 120, 55);
-    c.font = "700 22px Georgia,serif";
-    for (const [x, y] of [[30, 27], [210, 27], [30, 79], [210, 79]]) c.fillText("$", x, y);
+    poly(c, roof, [[96, 90], [126, 46], [234, 46], [264, 90]]);
+    c.fillStyle = stone; c.fillRect(105, 88, 150, 132);
+    poly(c, down(c, 50, 100, "#fffdf6", "#e6d8bb"), [[108, 100], [180, 46], [252, 100]]);
+    c.strokeStyle = gold; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(108, 100); c.lineTo(180, 46); c.lineTo(252, 100); c.closePath(); c.stroke();
+    c.beginPath(); c.arc(180, 80, 9, 0, TAU); c.fillStyle = "#ffe79a"; c.fill(); c.stroke();
+    for (let i = 0; i < 4; i++) pane(116 + i * 34, 112, 22, 36);
+    c.fillStyle = down(c, 165, 220, "#5a3a1c", "#2b1a0b");
+    c.beginPath(); c.moveTo(166, 220); c.lineTo(166, 180); c.arc(180, 180, 14, Math.PI, TAU); c.lineTo(194, 220); c.fill();
+    pane(122, 168, 20, 36); pane(218, 168, 20, 36);
+    for (const x of [108, 150, 200, 243]) {              // columns
+      const shaft = c.createLinearGradient(x, 0, x + 10, 0);
+      shaft.addColorStop(0, "#fff"); shaft.addColorStop(1, "#b9ab8d");
+      c.fillStyle = shaft; c.fillRect(x, 154, 10, 66);
+      c.fillStyle = gold; c.fillRect(x - 2, 154, 14, 5); c.fillRect(x - 2, 216, 14, 5);
+    }
+    c.fillStyle = gold; c.fillRect(104, 152, 152, 4); c.fillRect(20, 116, 90, 4); c.fillRect(250, 116, 90, 4);
+    c.fillStyle = "#cbbd9e"; c.fillRect(140, 220, 80, 6); c.fillRect(130, 226, 100, 7);
+    for (let i = 0; i < 16; i++) {                       // hedges
+      const x = 16 + i * 22;
+      if (x > 120 && x < 232) continue;
+      c.fillStyle = i % 2 ? "#1f7a41" : "#2f9a54";
+      c.beginPath(); c.arc(x, 222, 13, 0, TAU); c.fill();
+    }
+  });
+
+
+  const PX = 5, BOX = { w: 48, h: 122, top: 16 };   // sprite pixels per unit, and its size in units
+
+  // Painted once per woman: head, hands and the jumpsuit with its volume and sequins.
+  function figure(look, seed) {
+    return sprite(BOX.w * PX, BOX.h * PX, c => {
+      c.scale(PX, PX);
+      c.translate(BOX.w / 2, BOX.top);
+      const shape = SHAPES[look.view], [lit, body, shade] = look.suit;
+      const oval = (x, y, rx, ry, fill, turn = 0) => {
+        c.fillStyle = fill; c.beginPath(); c.ellipse(x, y, rx, ry, turn, 0, TAU); c.fill();
+      };
+      c.fillStyle = look.skin;
+      c.fillRect(-2.7, -3, 5.4, 7);                                   // neck
+      oval(-15.9, 44.2, 1.25, 3.5, look.skin, .12);                   // hands
+      oval(15.9, 44.2, 1.25, 3.5, look.skin, -.12);
+
+      const across = c.createLinearGradient(-18, 0, 18, 0);
+      [shade, body, lit, body, shade].forEach((color, i) => across.addColorStop(i / 4, color));
+      c.fillStyle = across;
+      c.fill(shape, "evenodd");
+      c.save();
+      c.clip(shape, "evenodd");
+      c.strokeStyle = shade;                                          // soft shading inside the edge
+      for (const [width, alpha] of [[5, .1], [3.4, .14], [2, .18], [.8, .3]]) {
+        c.lineWidth = width; c.globalAlpha = alpha; c.stroke(shape);
+      }
+      c.globalAlpha = 1;
+      for (let i = 0; i < 260; i++) {                                 // sequins
+        c.globalAlpha = .25 + .7 * rand(i, seed + 3) ** 3;
+        oval((rand(i, seed + 1) - .5) * 36, rand(i, seed + 2) * 100, .22 + .28 * rand(i, seed + 4), .22 + .28 * rand(i, seed + 4), "#fff");
+      }
+      c.globalAlpha = 1;
+      if (look.view === "front") {                                    // open collar and zip
+        c.fillStyle = look.skin;
+        c.beginPath(); c.moveTo(-3.7, 1.6); c.lineTo(0, 10.6); c.lineTo(3.7, 1.6); c.closePath(); c.fill();
+        c.strokeStyle = shade; c.lineWidth = .55;
+        c.beginPath(); c.moveTo(-3.9, 1.6); c.lineTo(0, 10.6); c.lineTo(3.9, 1.6); c.moveTo(0, 10.6); c.lineTo(0, 28); c.stroke();
+      }
+      c.restore();
+
+      oval(0, -6.6, 4.5, 6, look.skin);                               // head
+      if (look.view === "front") {
+        c.strokeStyle = "#3a1c10"; c.lineWidth = .45; c.lineCap = "round";
+        for (const x of [-1.9, 1.9]) { c.beginPath(); c.arc(x, -7.6, 1.1, .2, Math.PI - .2); c.stroke(); }
+        oval(0, -3.1, 1.25, .6, "#c0485e");
+        c.fillStyle = look.hair[0];                                   // fringe
+        c.beginPath();
+        c.moveTo(-4.9, -5.5); c.bezierCurveTo(-6.4, -15.6, 6.4, -15.6, 4.9, -5.5);
+        c.quadraticCurveTo(3.8, -10.6, 1.4, -11); c.quadraticCurveTo(-1.6, -8.2, -4.9, -5.5);
+        c.fill();
+      }
+    });
+  }
+  const women = LOOKS.map(figure);
+
+  // Long loose hair, moving. Behind her from the front; down her back from behind.
+  function hair(look, t, seed) {
+    const sway = (k, amp) => Math.sin(t * 5 + seed * 2.1 + k) * amp;
+    const back = look.view === "back";
+    const fill = ctx.createLinearGradient(0, -13, 0, 30);
+    fill.addColorStop(0, look.hair[0]); fill.addColorStop(1, look.hair[1]);
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.moveTo(0, -13.4);
+    ctx.bezierCurveTo(-7.5, -13.6, -6, -3, -8.5 + sway(0, 1.4), 4);
+    ctx.bezierCurveTo(-11 + sway(1, 2), 12, -15 + sway(2, 3), 17, -13 + sway(3, 4), back ? 27 : 23);
+    ctx.quadraticCurveTo(-7 + sway(4, 2), 22, -5 + sway(5, 2), back ? 30 : 18);
+    ctx.quadraticCurveTo(-1, 22, 2 + sway(6, 2), back ? 28 : 6);
+    ctx.quadraticCurveTo(6 + sway(1.5, 2), back ? 24 : 15, 12 + sway(2.5, 4), back ? 25 : 21);
+    ctx.bezierCurveTo(13 + sway(3.5, 3), 14, 8 + sway(4.5, 2), 9, 8 + sway(5.5, 1), 2);
+    ctx.bezierCurveTo(6.5, -5, 7.5, -13.6, 0, -13.4);
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff38"; ctx.lineWidth = .5;                 // shine
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(-1.5 + i, -12);
+      ctx.quadraticCurveTo(-7 + i * 3.2, -3, -9 + i * 5.4 + sway(i, 2), 18);
+      ctx.stroke();
+    }
   }
 
-  function bill(x, y, w, turn, flip, phase) {
-    const strips = 14, h = w * note.height / note.width, face = Math.cos(flip);
+  /* ---------- thongs, finished like the stickers: plum line, white die-cut edge ---------- */
+  const thongs = [["#ecc6ff", "#c58ae8"], ["#ffc4e4", "#ff7dbd"]].map(([light, dark]) => sprite(240, 190, c => {
+    c.translate(10, 10);
+    const panel = new Path2D("M48 47Q110 64 172 47C138 76 122 112 119 154Q110 160 101 154C98 112 82 76 48 47Z");
+    const band = new Path2D("M14 34Q110 66 206 34");
+    const top = new Path2D("M14 34Q110 4 206 34");
+    const line = (path, width, color) => { c.strokeStyle = color; c.lineWidth = width; c.stroke(path); };
+    c.lineCap = c.lineJoin = "round";
+    line(panel, 22, "#fff"); line(band, 30, "#fff"); line(top, 20, "#fff");
+    line(band, 16, "#4a1f4f"); line(top, 9, "#4a1f4f"); line(panel, 9, "#4a1f4f");
+    const cloth = down(c, 30, 160, light, dark);
+    c.fillStyle = cloth; c.fill(panel); line(band, 8, cloth); line(top, 3.5, cloth);
+    c.fillStyle = "#a75fd0"; c.strokeStyle = "#4a1f4f"; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(110, 55); c.lineTo(90, 43); c.lineTo(91, 67); c.closePath(); c.moveTo(110, 55); c.lineTo(130, 43); c.lineTo(129, 67); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.arc(110, 55, 6, 0, TAU); c.fill(); c.stroke();
+  }));
+
+  const stacks = [1, 2, 3, 4, 5, 6].map(n => art(`stack-${n}`));
+  const hand = art("hand");
+  const stickers = [...[1, 2, 3].map(n => art(`sticker-${n}`)), ...thongs];
+
+  // a four-point sparkle in each glitter colour
+  const sparks = ["#ffffff", "#ffd86b", "#ff9ad5", "#8dffb4", "#a9d8ff"].map(color => sprite(64, 64, c => {
+    const halo = c.createRadialGradient(32, 32, 0, 32, 32, 16);
+    halo.addColorStop(0, color); halo.addColorStop(1, color + "00");
+    c.fillStyle = halo; c.fillRect(0, 0, 64, 64);
+    c.fillStyle = color;
+    c.beginPath();
+    c.moveTo(32, 0);
+    for (const [x, y] of [[64, 32], [32, 64], [0, 32], [32, 0]]) c.quadraticCurveTo(32, 32, x, y);
+    c.fill();
+  }));
+  function spark(x, y, size, color, alpha) {
+    if (alpha <= .02) return;
+    ctx.globalAlpha = Math.min(1, alpha);
+    ctx.drawImage(sparks[color], x - size / 2, y - size / 2, size, size);
+  }
+  // a few sparkles that travel with something
+  function shine(x, y, spread, t, seed, alpha) {
     ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(turn);
-    for (let i = 0; i < strips; i++) {
-      const k = i / strips, bend = Math.sin(phase + k * 4.4), slope = Math.cos(phase + k * 4.4);
-      const tall = h * (.36 + .64 * Math.abs(face));
-      const dx = -w / 2 + k * w, dy = bend * w * .07 - tall / 2;
-      ctx.drawImage(note, i * note.width / strips, 0, note.width / strips, note.height, dx, dy, w / strips + .8, tall);
-      ctx.fillStyle = slope * face > 0 ? `rgba(255,255,255,${.22 * slope * face})` : `rgba(0,30,10,${.5 * Math.abs(slope * face)})`;
-      ctx.fillRect(dx, dy, w / strips + .8, tall);
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 6; i++) {
+      const twinkle = Math.max(0, Math.sin(t * 6 + i * 2.1 + seed)) ** 2;
+      spark(x + (rand(i, seed + 40) - .5) * spread, y + (rand(i, seed + 50) - .5) * spread * .8, W * .1 * twinkle, i % 5, alpha * twinkle);
     }
     ctx.restore();
   }
@@ -304,11 +276,15 @@
     i, at: first + (last - first) * i / count, flight: flight * (1 + .22 * rand(i, count)),
     side: i % 2 ? 1 : -1, a: rand(i, 2 + count) * 2 - 1, b: rand(i, 3 + count) * 2 - 1, c: rand(i, 4 + count) * 2 - 1
   }));
-  const bills = flock(34, 1.6, 7.8, 2.6);
-  const doves = flock(16, 1.9, 7.6, 3);
-  const women = flock(7, 1.7, 7.7, 3.6);
+  const homes = flock(5, 1.9, 7.4, 3.8);
+  const money = flock(22, 1.6, 7.9, 2.9);
+  const hands = flock(2, 2.4, 7.4, 3.2);
+  const jumpers = flock(7, 1.7, 7.7, 3.6);
+  const lace = flock(11, 1.8, 7.9, 3.1);
+  const doves = flock(8, 1.9, 7.6, 3);
+  const glitter = flock(620, 1.3, 8.3, 2.4);
   // near and far lanes, so neighbours don't fly on top of each other
-  const LANES = [1.55, 1.35, .7, .55, 1.15, 1.75, .25];
+  const LANES = [1.5, 1.3, .65, .55, 1.1, 1.7, .2];
 
   let W = 0, H = 0, width = 0, height = 0, ox = 0, oy = 0, ratio = 1;
   function measure() {
@@ -317,23 +293,53 @@
     width = canvas.clientWidth; height = canvas.clientHeight;
     canvas.width = width * ratio; canvas.height = height * ratio;
     ox = width / 2; oy = book.offsetTop - canvas.offsetTop;
-    unit = Math.max(1.5, H * .0078 * Math.min(1.5, ratio));
   }
 
   // where something leaving the spine has got to, u from 0 to 1
   function path(n, u, reach, rise) {
     const k = 1 - (1 - u) ** 1.6;
+    reach = Math.min(reach, width * .42 / W);
     return [
       ox + bezier(n.side * .03 * W, n.side * .1 * W, n.side * reach * .7 * W, n.side * reach * W + n.c * .12 * W, k),
       oy + bezier(n.c * .08 * H, -.6 * H, -rise * H * 1.05, -rise * H + n.b * .12 * H, k),
     ];
+  }
+  // everything in a flock that is in the air just now
+  function* flying(list, t) {
+    for (const n of list) {
+      const u = (t - n.at) / n.flight;
+      if (u > 0 && u < 1) yield [n, u, Math.min(1, u / .12, (1 - u) / .2)];
+    }
+  }
+  // a picture centred on x, y; flip narrows it, as if it were turning
+  function put(img, x, y, wide, turn, alpha, flip = 1) {
+    const tall = wide * img.height / img.width;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.rotate(turn);
+    ctx.scale(flip, 1);
+    ctx.drawImage(img, -wide / 2, -tall / 2, wide, tall);
+    ctx.restore();
+  }
+
+  // half the stacks fly behind the women, half in front of them
+  function cash(t, layer) {
+    for (const [n, u, alpha] of flying(money, t)) {
+      const img = stacks[n.i % stacks.length];
+      if (n.i % 2 !== layer || !ready(img)) continue;
+      const [x, y] = path(n, u, .4 + 1.35 * rand(n.i, 51), .12 + .8 * rand(n.i, 52));
+      const wide = W * (.16 + (layer ? .3 : .24) * ease(clamp(u / .7)));
+      const drop = y + u * u * H * .34;
+      put(img, x, drop, wide, n.c * .5 + n.side * Math.sin(t * 1.8 + n.i) * .3, alpha);
+      shine(x, drop, wide, t, n.i + 3, alpha * .9);
+    }
   }
 
   function draw(t, open) {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
     const glow = open * clamp((t - 1.2) / 1) * clamp((10.6 - t) / 1.2);
-
     // light spilling from the spine
     if (glow > 0) {
       ctx.globalCompositeOperation = "lighter";
@@ -357,40 +363,81 @@
       ctx.globalCompositeOperation = "source-over";
     }
 
-    for (const n of bills) {
-      const u = (t - n.at) / n.flight;
-      if (u <= 0 || u >= 1) continue;
-      const [x, y] = path(n, u, 1.35 + n.a * .5, .66 + n.b * .3);
-      ctx.globalAlpha = Math.min(1, u / .1, (1 - u) / .25) * .92;
-      bill(x, y + u * u * H * .35, W * .2 * (.45 + .65 * u), n.c * .7 + n.side * u * 2.2, n.a * 3 + u * 7, n.b * 3 + t * 8);
+    for (const [n, u, alpha] of flying(homes, t)) {
+      let [x, y] = path(n, u, [1.7, 1.45, 1.05, 1.9, .2][n.i], .66 + .34 * rand(n.i, 61));
+      const wide = W * (.16 + .44 * ease(clamp(u / .7)));
+      x = Math.max(wide * .52, Math.min(width - wide * .52, x));   // keep the whole house on screen
+      ctx.save();
+      ctx.shadowColor = "rgba(255,214,110,.85)";
+      ctx.shadowBlur = 16 * ratio;
+      put(mansion, x, y, wide, Math.sin(t * 2 + n.i) * .08 + n.side * .06, alpha);
+      ctx.restore();
+      shine(x, y, wide * 1.2, t, n.i, alpha);
     }
 
-    for (const n of women) {
-      const u = (t - n.at) / n.flight;
-      if (u <= 0 || u >= 1) continue;
-      const [x, y] = path(n, u, Math.min(LANES[n.i], width * .38 / W), .5 + .24 * rand(n.i, 11));
-      const grow = .14 + .86 * ease(clamp(u / .7));
-      const tall = H * (.66 + .14 * rand(n.i, 12)) * grow;
-      const size = tall * SHEET / 100;
-      woman(POSES[n.i % POSES.length], t, n.i);
+    cash(t, 0);
+
+    // the women jump out: a fast spring from the spine, stretched, then a float
+    for (const [n, u, alpha] of flying(jumpers, t)) {
+      const look = LOOKS[n.i];
+      const spring = 1 - (1 - u) ** 3;
+      const reach = Math.min(LANES[n.i], width * .38 / W);
+      const x = ox + n.side * reach * W * (1 - (1 - u) ** 1.7);
+      const y = oy - H * (.5 + .2 * rand(n.i, 11)) * spring + H * .22 * u ** 3;
+      const unit = H * (.6 + .12 * rand(n.i, 12)) / 100 * (.14 + .86 * ease(clamp(u / .45)));
+      const stretch = 1 + .16 * Math.sin(clamp(u / .3) * Math.PI);
       ctx.save();
-      ctx.globalAlpha = Math.min(1, u / .12, (1 - u) / .2);
+      ctx.globalAlpha = alpha;
       ctx.translate(x, y);
-      ctx.rotate(n.side * (.05 + .22 * (1 - u)));
-      ctx.scale(n.side, 1);
-      ctx.shadowColor = "rgba(255,226,160,.75)";
-      ctx.shadowBlur = 22 * ratio;
-      ctx.drawImage(sheet, -size / 2, -size * .52, size, size);
+      ctx.rotate(n.side * (.3 * (1 - spring) + .07) + Math.sin(t * 3 + n.i) * .06);
+      ctx.scale(unit / stretch, unit * stretch);
+      ctx.translate(0, -44);
+      ctx.shadowColor = "rgba(255,226,160,.8)";
+      ctx.shadowBlur = 20 * ratio;
+      if (look.view === "front") hair(look, t, n.i);
+      ctx.drawImage(women[n.i], -BOX.w / 2, -BOX.top, BOX.w, BOX.h);
+      ctx.shadowBlur = 0;
+      if (look.view === "back") hair(look, t, n.i);
       ctx.restore();
+      shine(x, y, H * .45 * clamp(u / .4), t, n.i + 17, alpha);
+    }
+
+    cash(t, 1);
+
+    for (const [n, u, alpha] of flying(hands, t)) {
+      if (!ready(hand)) continue;
+      const [x, y] = path(n, u, 1.05 + .5 * rand(n.i, 91), .2 + .25 * rand(n.i, 92));
+      // the picture's arm comes in from the right, so it is mirrored on the left
+      put(hand, x, y, W * (.2 + .24 * ease(clamp(u / .7))), n.side * Math.sin(t * 2.5) * .12, alpha, n.side);
+    }
+
+    for (const [n, u, alpha] of flying(lace, t)) {
+      const img = stickers[n.i % stickers.length];
+      if (img instanceof Image && !ready(img)) continue;
+      const [x, y] = path(n, u, .45 + 1.3 * rand(n.i, 71), .22 + .75 * rand(n.i, 72));
+      const wide = W * (.11 + .18 * ease(clamp(u / .6)));
+      put(img, x, y + u * u * H * .2, wide, n.c * .4 + n.side * Math.sin(t * 2.4 + n.i) * .3, alpha, .8 + .2 * Math.cos(t * 3 + n.i * 2));
+      shine(x, y + u * u * H * .2, wide * 1.3, t, n.i + 9, alpha);
     }
 
     ctx.save();
-    for (const n of doves) {
+    for (const [n, u, alpha] of flying(doves, t)) {
+      const [x, y] = path(n, u, 1.5 + n.a * .7, .78 + n.b * .22);
+      ctx.globalAlpha = alpha;
+      dove(x, y, H * (.05 + .1 * u) * (1 + .25 * n.c), t, n.i, n.side);
+    }
+    ctx.restore();
+
+    // glitter fountaining out of the spine
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (const n of glitter) {
       const u = (t - n.at) / n.flight;
       if (u <= 0 || u >= 1) continue;
-      const [x, y] = path(n, u, 1.5 + n.a * .7, .78 + n.b * .22);
-      ctx.globalAlpha = Math.min(1, u / .1, (1 - u) / .22);
-      dove(x, y, H * (.05 + .12 * u) * (1 + .25 * n.c), t, n.i, n.side);
+      const [x, y] = path(n, u, Math.min(1.9 * Math.abs(n.a), width * .46 / W), .15 + 1.1 * rand(n.i, 81));
+      const twinkle = .35 + .65 * Math.abs(Math.sin(t * 9 + n.i * 1.7));
+      spark(x + n.b * W * .12, y + u * u * H * .4 + n.c * H * .08, W * (.022 + .06 * rand(n.i, 82) ** 3) * twinkle, n.i % 5,
+        Math.min(1, u / .08, (1 - u) / .3) * twinkle);
     }
     ctx.restore();
     ctx.globalAlpha = 1;
@@ -426,7 +473,7 @@
     if (still.matches) {             // one still picture: open, everyone in the air
       scene.removeAttribute("role");
       scene.removeAttribute("tabindex");
-      scene.setAttribute("aria-label", "The Trading Journal open, with women, doves and money flying out of it");
+      scene.setAttribute("aria-label", "The Trading Journal open, with women, mansions, stacks of money, lingerie, doves and glitter flying out of it");
       render(6);
       return;
     }
