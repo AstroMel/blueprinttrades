@@ -93,13 +93,6 @@
     <label><span>Surname</span><input name="surname" autocomplete="family-name" required pattern=".*\S.*" maxlength="60"></label>
     <label><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="150"></label>
     <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required pattern="(?:\D*\d){7,}\D*" title="Enter a phone number with at least 7 digits" maxlength="30"></label>
-    <fieldset class="full">
-      <legend>Your social media pages</legend>
-      <p>Add a link or @handle for each one you have.</p>
-      <label><span>Instagram</span><input name="instagram" maxlength="150"></label>
-      <label><span>YouTube</span><input name="youtube" maxlength="150"></label>
-      <label class="full"><span>Any other page</span><input name="other_social" maxlength="200"></label>
-    </fieldset>
     <label class="full"><span>Where did you find this page?</span><select name="found" required><option value="">Choose one</option><option>YouTube</option><option>Instagram</option><option>Twitch</option><option>Kick</option><option>Google search</option><option>Referral</option><option>Other</option></select></label>
     <label class="full" id="referral" hidden><span>Who referred you?</span><input name="referrer" required disabled pattern=".*\S.*" maxlength="100"></label>
     <fieldset class="full">

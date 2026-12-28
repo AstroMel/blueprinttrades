@@ -16,7 +16,6 @@ function syncReferral() {
 
 const LABELS = {
   first_name: "First name", surname: "Surname", email: "Email", phone: "Phone",
-  instagram: "Instagram", youtube: "YouTube", other_social: "Other page",
   found: "Found the page through", referrer: "Referred by",
   help: "Wants help with", details: "Anything else",
 };
