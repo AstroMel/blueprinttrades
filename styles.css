@@ -100,14 +100,9 @@ a:hover{text-decoration-thickness:2px}
 .booking .hero{padding-top:clamp(96px,10vw,144px)}
 .booking .book .intro p{color:#cfe0d6}
 @media (max-width:1040px){.booking .hero{padding-top:72px}}
-.pitch .chart{display:block;width:100%;max-width:520px;height:auto;margin-top:28px;font-size:14px;font-weight:600}
-.chart path{fill:none;stroke-width:1.6}
-.chart .grid{stroke:#ffffff17;stroke-width:1}
-.chart .up{fill:var(--green);stroke:var(--green)}
-.chart .down{fill:#0d3d27;stroke:#cfe0d6;stroke-width:1.6}
-.chart .level{stroke:var(--chalk);stroke-dasharray:6 6;opacity:.7}
-.chart .stop{stroke:#ff8a75;opacity:1}
-.chart text{fill:var(--chalk);text-anchor:end}
+/* The example chart fills whatever height is left beside the form. */
+.pitch .chart{position:relative;flex:1;min-height:480px;max-height:640px;margin-top:28px;border:1px solid #2bd46440;border-radius:12px;background:#06140d;overflow:hidden;touch-action:pan-y;cursor:crosshair}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
 
 /* Sections on paper */
 section.wrap{padding-top:clamp(72px,8vw,120px)}
@@ -245,3 +240,24 @@ body>footer .wrap{padding-block:clamp(96px,10vw,144px) 40px}
 .legal li{margin-bottom:6px}
 .legal-logo{mix-blend-mode:multiply;display:block;width:min(260px,70%);height:auto;margin-bottom:28px}
 .legal-nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:40px}
+
+/* Consultation section: the form runs the full height beside the chart. */
+.booking .hero{align-items:stretch}
+.booking .pitch,.booking .book{display:flex;flex-direction:column}
+.booking .consult{flex:1;display:flex;flex-direction:column;padding:22px clamp(18px,2.4vw,30px) 24px}
+.booking .consult h3{font-size:26px}
+.booking .consult .step{flex:1;display:flex;flex-direction:column}
+.booking .consult .cards{flex:1;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:10px;margin-top:16px}
+.booking .consult .cards span{min-height:58px;gap:14px;padding:10px 16px;font-size:18px}
+.booking .consult .cards span::before{content:"";flex:none;width:18px;height:18px;border:2px solid #2bd46488;border-radius:6px}
+.booking .consult .cards input:checked+span::before{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.500 7.500l3 3 6-7' fill='none' stroke='%23010505' stroke-width='2.400'/%3E%3C/svg%3E") center/100% no-repeat}
+.booking .consult .step fieldset{margin-top:clamp(24px,4vh,40px)}
+.booking .consult .pills span{padding:10px 18px 11px}
+.booking .consult .next{margin-top:auto;padding-block:15px 16px}
+.booking .consult .step+.next,.booking .consult .next#next{margin-top:18px}
+@media (min-width:1041px){
+  .booking .hero{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);column-gap:clamp(36px,4vw,64px)}
+}
+@media (max-width:620px){
+  .booking .pitch .chart{flex:none;height:500px}
+}
