@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cinzel-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_NFk3zj5ek0MFEx");whop.track("page");</script>
 </head>
 <body>
@@ -91,7 +91,7 @@
     <button type="button" class="button next" id="next">Book a consultation</button>
     <div class="stopped" id="stopped" hidden>
       <h3 tabindex="-1">Not quite yet</h3>
-      <p class="lede">Consultations are built around trades you’ve already placed. Start with the <a href="#score">trade page</a>, then come back after your first real trades.</p>
+      <p class="lede">Consultations are built around trades you’ve already placed. Come back after your first real trades.</p>
       <button type="button" class="button next" id="change">Change my answer</button>
     </div>
     <div class="send" id="send" hidden>
@@ -113,58 +113,19 @@
     <div class="product">
       <div class="gallery">
         <img id="shot" src="images/journal-studio.jpg" width="1800" height="1200" alt="The spiral-bound Trading Journal standing, front cover forward, with gold wire binding">
-        <div class="thumbs"><a href="images/journal-studio.jpg" data-alt="The spiral-bound Trading Journal standing, front cover forward, with gold wire binding" aria-current="true"><img src="images/journal-studio.jpg" width="1800" height="1200" loading="lazy" alt="The spiral-bound Trading Journal standing, front cover forward, with gold wire binding"></a><a href="images/journal-open.jpg" data-alt="The journal open flat, showing two Trade Analysis pages joined by a gold spiral"><img src="images/journal-open.jpg" width="1800" height="1200" loading="lazy" alt="The journal open flat, showing two Trade Analysis pages joined by a gold spiral"></a><a href="images/journal-scoring.jpg" data-alt="Close view of the Trade Analysis page: trade details and the 1 to 5 scoring table"><img src="images/journal-scoring.jpg" width="1800" height="1200" loading="lazy" alt="Close view of the Trade Analysis page: trade details and the 1 to 5 scoring table"></a><a href="images/journal-check.jpg" data-alt="Close view of the psychology and discipline questions and the chart box"><img src="images/journal-check.jpg" width="1800" height="1200" loading="lazy" alt="Close view of the psychology and discipline questions and the chart box"></a><a href="images/journal-closed.jpg" data-alt="The front cover of the Trading Journal with its gold spiral"><img src="images/journal-closed.jpg" width="1800" height="1200" loading="lazy" alt="The front cover of the Trading Journal with its gold spiral"></a></div>
+        <div class="thumbs"><a href="images/journal-studio.jpg" data-alt="The spiral-bound Trading Journal standing, front cover forward, with gold wire binding" aria-current="true"><img src="images/journal-studio.jpg" width="1800" height="1200" loading="lazy" alt="The spiral-bound Trading Journal standing, front cover forward, with gold wire binding"></a><a href="images/journal-open-blurred.jpg" data-alt="The journal open flat with its gold spiral, pages blurred"><img src="images/journal-open-blurred.jpg" width="1800" height="1200" loading="lazy" alt="The journal open flat with its gold spiral, pages blurred"></a><a href="images/journal-scoring-blurred.jpg" data-alt="Close view of a journal page, blurred"><img src="images/journal-scoring-blurred.jpg" width="1800" height="1200" loading="lazy" alt="Close view of a journal page, blurred"></a><a href="images/journal-check-blurred.jpg" data-alt="Close view of the lower part of a journal page, blurred"><img src="images/journal-check-blurred.jpg" width="1800" height="1200" loading="lazy" alt="Close view of the lower part of a journal page, blurred"></a><a href="images/journal-closed.jpg" data-alt="The front cover of the Trading Journal with its gold spiral"><img src="images/journal-closed.jpg" width="1800" height="1200" loading="lazy" alt="The front cover of the Trading Journal with its gold spiral"></a></div>
       </div>
       <div class="details">
         <h2>Trading Journal</h2>
         <p>One page per trade: what you took, why you took it, and how well you followed your plan. Sold on its own.</p>
         <p class="status">Coming soon</p>
-        <h3>On every trade page</h3>
-        <ul>
-          <li>Ticker, call or put, entry, exit and profit or loss</li>
-          <li>Trade catalyst, timeframe, time opened and closed</li>
-          <li>A 1–5 score in six categories, with room for notes</li>
-          <li>Four psychology and discipline questions</li>
-          <li>A box for the chart at entry and exit</li>
-        </ul>
+        <p class="entries">Up to 200 entries</p>
         <p class="bound">Spiral bound with gold wire.</p>
         <blockquote>
           <p>“I won’t promise you profitability, no one can.”</p>
           <footer>Sincerely, Blueprint Trades</footer>
         </blockquote>
       </div>
-    </div>
-    <div class="try">
-      <div class="intro">
-        <h2>Try the trade page</h2>
-      </div>
-      <form class="page" id="score">
-        <h3>Trade analysis</h3>
-        <div class="inside">
-          <h4 class="part">Scoring system (1–5 scale)</h4>
-          <p>This is the scoring from the journal’s trade page. Try it on your last trade, from 1 to 5. This page doesn’t save your answers.</p>
-          <table>
-            <thead class="sr"><tr><th scope="col">Category</th><th scope="col">Score</th></tr></thead>
-            <tbody>
-            <tr><th scope="row" id="s1">Setup quality</th><td><div role="radiogroup" aria-labelledby="s1"><label><input type="radio" name="s1" value="1"><span>1</span></label><label><input type="radio" name="s1" value="2"><span>2</span></label><label><input type="radio" name="s1" value="3"><span>3</span></label><label><input type="radio" name="s1" value="4"><span>4</span></label><label><input type="radio" name="s1" value="5"><span>5</span></label></div></td></tr>
-            <tr><th scope="row" id="s2">Entry timing</th><td><div role="radiogroup" aria-labelledby="s2"><label><input type="radio" name="s2" value="1"><span>1</span></label><label><input type="radio" name="s2" value="2"><span>2</span></label><label><input type="radio" name="s2" value="3"><span>3</span></label><label><input type="radio" name="s2" value="4"><span>4</span></label><label><input type="radio" name="s2" value="5"><span>5</span></label></div></td></tr>
-            <tr><th scope="row" id="s3">Exit timing</th><td><div role="radiogroup" aria-labelledby="s3"><label><input type="radio" name="s3" value="1"><span>1</span></label><label><input type="radio" name="s3" value="2"><span>2</span></label><label><input type="radio" name="s3" value="3"><span>3</span></label><label><input type="radio" name="s3" value="4"><span>4</span></label><label><input type="radio" name="s3" value="5"><span>5</span></label></div></td></tr>
-            <tr><th scope="row" id="s4">Risk management</th><td><div role="radiogroup" aria-labelledby="s4"><label><input type="radio" name="s4" value="1"><span>1</span></label><label><input type="radio" name="s4" value="2"><span>2</span></label><label><input type="radio" name="s4" value="3"><span>3</span></label><label><input type="radio" name="s4" value="4"><span>4</span></label><label><input type="radio" name="s4" value="5"><span>5</span></label></div></td></tr>
-            <tr><th scope="row" id="s5">Discipline</th><td><div role="radiogroup" aria-labelledby="s5"><label><input type="radio" name="s5" value="1"><span>1</span></label><label><input type="radio" name="s5" value="2"><span>2</span></label><label><input type="radio" name="s5" value="3"><span>3</span></label><label><input type="radio" name="s5" value="4"><span>4</span></label><label><input type="radio" name="s5" value="5"><span>5</span></label></div></td></tr>
-            <tr><th scope="row" id="s6">Emotional control</th><td><div role="radiogroup" aria-labelledby="s6"><label><input type="radio" name="s6" value="1"><span>1</span></label><label><input type="radio" name="s6" value="2"><span>2</span></label><label><input type="radio" name="s6" value="3"><span>3</span></label><label><input type="radio" name="s6" value="4"><span>4</span></label><label><input type="radio" name="s6" value="5"><span>5</span></label></div></td></tr>
-            </tbody>
-          </table>
-          <p class="total" role="status"><span>Total score</span> <b id="total">&nbsp;</b> <span>/ 30</span> <strong id="grade"></strong></p>
-          <p class="key">26–30 is an A, 20–25 a B, 14–19 a C. Below 14 needs improvement.</p>
-          <h4 class="part">Psychology &amp; discipline check</h4>
-          <ul>
-            <li><label><span>Did I follow my trading plan?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
-            <li><label><span>Did emotions influence decisions?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
-            <li><label><span>Did I respect stop-loss / risk rules?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
-            <li><label><span>What can be improved next trade?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
-          </ul>
-        </div>
-      </form>
     </div>
   </div>
 </section>
@@ -187,7 +148,6 @@
     </div>
   </div>
 </footer>
-<script src="score.js" defer></script>
 <script src="consult.js?v=4" defer></script>
 <script src="gallery.js" defer></script>
 <script src="clock.js" defer></script>
