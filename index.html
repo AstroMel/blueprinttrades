@@ -9,7 +9,7 @@
 <link rel="icon" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_NFk3zj5ek0MFEx");whop.track("page");</script>
 </head>
 <body>
@@ -32,6 +32,17 @@
 </svg>
 
 <div class="print">
+  <div class="tape" role="region" aria-label="Stock quotes, delayed">
+    <p class="when"><b id="clock">Eastern Time</b><span>Delayed quotes</span></p>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+      {"symbols":[{"proName":"NASDAQ:NVDA","title":"NVDA"},{"proName":"NASDAQ:TSLA","title":"TSLA"},{"proName":"NASDAQ:COIN","title":"COIN"},{"proName":"NASDAQ:AAPL","title":"AAPL"},{"proName":"NASDAQ:HOOD","title":"HOOD"},{"proName":"NASDAQ:COST","title":"COST"},{"proName":"NYSE:HIMS","title":"HIMS"},{"proName":"NYSE:DIS","title":"DIS"},{"proName":"NYSE:BAC","title":"BAC"},{"proName":"NYSE:RDDT","title":"RDDT"},{"proName":"NASDAQ:ADBE","title":"ADBE"},{"proName":"NYSE:CVNA","title":"CVNA"},{"proName":"NYSE:UNH","title":"UNH"},{"proName":"NASDAQ:SHOP","title":"SHOP"},{"proName":"NYSE:TGT","title":"TGT"},{"proName":"NYSE:SPOT","title":"SPOT"},{"proName":"NYSE:DELL","title":"DELL"},{"proName":"NYSE:MA","title":"MA"},{"proName":"NASDAQ:MU","title":"MU"},{"proName":"NASDAQ:AFRM","title":"AFRM"},{"proName":"AMEX:SPY","title":"SPY"},{"proName":"NASDAQ:NFLX","title":"NFLX"},{"proName":"NASDAQ:GOOG","title":"GOOG"},{"proName":"NYSE:PINS","title":"PINS"},{"proName":"NASDAQ:ANT","title":"ANT"},{"proName":"NYSE:CPRI","title":"CPRI"}],"showSymbolLogo":false,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"en"}
+      </script>
+      <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Quotes by TradingView</a></div>
+    </div>
+  </div>
+
   <header class="wrap top">
     <a class="brand" href="/" aria-label="Blueprint Trades, home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><svg class="wordmark" aria-hidden="true"><use href="#wordmark"/></svg></a>
     <nav aria-label="Main"><a href="#consult">Consultation</a><a href="#journal">Journal</a><a href="#contact">Contact</a></nav>
@@ -225,5 +236,6 @@
 <script src="score.js" defer></script>
 <script src="consult.js?v=2" defer></script>
 <script src="gallery.js" defer></script>
+<script src="clock.js" defer></script>
 </body>
 </html>
