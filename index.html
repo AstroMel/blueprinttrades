@@ -86,35 +86,58 @@
 <section class="wrap" id="consult">
   <div class="intro">
     <h2>Book a consultation</h2>
-    <p>New here? Tell us about yourself and we’ll get back to you.</p>
+    <p>For traders who already trade real money. About four minutes.</p>
   </div>
   <form class="consult" id="consult-form" novalidate>
-    <label><span>First name</span><input name="first_name" autocomplete="given-name" required pattern=".*\S.*" maxlength="60"></label>
-    <label><span>Surname</span><input name="surname" autocomplete="family-name" required pattern=".*\S.*" maxlength="60"></label>
-    <label><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="150"></label>
-    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required pattern="(?:\D*\d){7,}\D*" title="Enter a phone number with at least 7 digits" maxlength="30"></label>
-    <label class="full"><span>Where did you find this page?</span><select name="found" required><option value="">Choose one</option><option>YouTube</option><option>Instagram</option><option>Twitch</option><option>Kick</option><option>Google search</option><option>Referral</option><option>Other</option></select></label>
-    <label class="full" id="referral" hidden><span>Who referred you?</span><input name="referrer" required disabled pattern=".*\S.*" maxlength="100"></label>
-    <fieldset class="full">
-      <legend>What would you like help with?</legend>
-      <p>Choose any that apply.</p>
-      <label class="tick"><input type="checkbox" name="help" value="Market and order basics"><span>Market and order basics</span></label>
-      <label class="tick"><input type="checkbox" name="help" value="Reading charts"><span>Reading charts</span></label>
-      <label class="tick"><input type="checkbox" name="help" value="Risk and position sizing"><span>Risk and position sizing</span></label>
-      <label class="tick"><input type="checkbox" name="help" value="The Blueprint strategy"><span>The Blueprint strategy</span></label>
-      <label class="tick"><input type="checkbox" name="help" value="Journaling and discipline"><span>Journaling and discipline</span></label>
-      <label class="tick"><input type="checkbox" name="help" value="Writing your own trading plan"><span>Writing your own trading plan</span></label>
-      <label class="tick"><input type="checkbox" name="help" value="Something else"><span>Something else</span></label>
-    </fieldset>
-    <label class="full"><span>Anything else we should know? <small>(optional)</small></span><textarea name="details" rows="4" maxlength="800"></textarea></label>
-    <div class="full"><button type="button" class="button" id="prepare">Request a consultation</button></div>
-    <div class="full send" id="send" hidden tabindex="-1">
-      <h3>One more step: send your request</h3>
-      <p>It isn’t sent until you send the email.</p>
-      <p><a class="button" id="mail" href="mailto:hello@blueprinttrades.com" target="_blank" rel="noopener">Open email to send</a></p>
+    <div class="bar" id="bar">
+      <button type="button" class="back" id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <progress id="progress" max="6" value="1" aria-label="Progress"></progress>
+      <span id="count" role="status">1 of 6</span>
+    </div>
+    <div class="step" data-step="1">
+      <h3 tabindex="-1">What would you like help with?</h3>
+      <p class="lede">Choose up to three.</p>
+      <div class="cards" id="help"><label class="opt"><input type="checkbox" name="help" value="Risk and position sizing"><span><b>Risk and position sizing</b><small>How much to buy, and how much you can lose.</small></span></label><label class="opt"><input type="checkbox" name="help" value="Entries, stops and exits"><span><b>Entries, stops and exits</b><small>Where you get in, where you’re wrong, where you get out.</small></span></label><label class="opt"><input type="checkbox" name="help" value="Reading charts and setups"><span><b>Reading charts and setups</b><small>What makes a setup worth taking.</small></span></label><label class="opt"><input type="checkbox" name="help" value="Reviewing my trades"><span><b>Reviewing my trades</b><small>Go through recent trades and find the pattern.</small></span></label><label class="opt"><input type="checkbox" name="help" value="My trading plan"><span><b>My trading plan</b><small>Write one, or stress-test the one you have.</small></span></label><label class="opt"><input type="checkbox" name="help" value="Discipline and psychology"><span><b>Discipline and psychology</b><small>Overtrading, chasing, moving stops.</small></span></label><label class="opt"><input type="checkbox" name="help" value="The Blueprint strategy"><span><b>The Blueprint strategy</b><small>The approach behind the trading journal.</small></span></label></div>
+    </div>
+    <div class="step" data-step="2">
+      <h3 tabindex="-1">Your trading so far</h3>
+      <p class="lede">Consultations are for people who have placed trades with real money.</p>
+      <fieldset><legend>How long have you traded with real money?</legend><div class="pills"><label class="opt"><input type="radio" name="experience" value="Not yet" required><span><b>Not yet</b></span></label><label class="opt"><input type="radio" name="experience" value="Under 6 months" required><span><b>Under 6 months</b></span></label><label class="opt"><input type="radio" name="experience" value="6 to 12 months" required><span><b>6 to 12 months</b></span></label><label class="opt"><input type="radio" name="experience" value="1 to 3 years" required><span><b>1 to 3 years</b></span></label><label class="opt"><input type="radio" name="experience" value="Over 3 years" required><span><b>Over 3 years</b></span></label></div></fieldset><fieldset><legend>How often do you trade now?</legend><div class="pills"><label class="opt"><input type="radio" name="frequency" value="Not at the moment" required><span><b>Not at the moment</b></span></label><label class="opt"><input type="radio" name="frequency" value="A few times a month" required><span><b>A few times a month</b></span></label><label class="opt"><input type="radio" name="frequency" value="A few times a week" required><span><b>A few times a week</b></span></label><label class="opt"><input type="radio" name="frequency" value="Daily" required><span><b>Daily</b></span></label></div></fieldset><fieldset><legend>What do you trade?</legend><p class="help">Choose any that apply.</p><div class="pills"><label class="opt"><input type="checkbox" name="markets" value="Shares"><span><b>Shares</b></span></label><label class="opt"><input type="checkbox" name="markets" value="Options"><span><b>Options</b></span></label><label class="opt"><input type="checkbox" name="markets" value="Futures"><span><b>Futures</b></span></label><label class="opt"><input type="checkbox" name="markets" value="Crypto"><span><b>Crypto</b></span></label><label class="opt"><input type="checkbox" name="markets" value="Forex"><span><b>Forex</b></span></label></div></fieldset>
+    </div>
+    <div class="step" data-step="3">
+      <h3 tabindex="-1">How you manage a trade</h3>
+      <p class="lede">Honest answers make a better meeting.</p>
+      <fieldset><legend>Do you set your stop before you enter?</legend><div class="pills"><label class="opt"><input type="radio" name="exit" value="Always" required><span><b>Always</b></span></label><label class="opt"><input type="radio" name="exit" value="Sometimes" required><span><b>Sometimes</b></span></label><label class="opt"><input type="radio" name="exit" value="Rarely" required><span><b>Rarely</b></span></label></div></fieldset><fieldset><legend>How much of your account do you risk on one trade?</legend><div class="pills"><label class="opt"><input type="radio" name="risk" value="1% or less" required><span><b>1% or less</b></span></label><label class="opt"><input type="radio" name="risk" value="Over 1% to 2%" required><span><b>Over 1% to 2%</b></span></label><label class="opt"><input type="radio" name="risk" value="Over 2% to 5%" required><span><b>Over 2% to 5%</b></span></label><label class="opt"><input type="radio" name="risk" value="Over 5%" required><span><b>Over 5%</b></span></label><label class="opt"><input type="radio" name="risk" value="I don’t work it out" required><span><b>I don’t work it out</b></span></label></div></fieldset><fieldset><legend>Do you have a written trading plan?</legend><div class="pills"><label class="opt"><input type="radio" name="plan" value="Yes, and I follow it" required><span><b>Yes, and I follow it</b></span></label><label class="opt"><input type="radio" name="plan" value="Yes, loosely" required><span><b>Yes, loosely</b></span></label><label class="opt"><input type="radio" name="plan" value="No" required><span><b>No</b></span></label></div></fieldset><fieldset><legend>Do you keep a trading journal?</legend><div class="pills"><label class="opt"><input type="radio" name="journal_habit" value="Yes" required><span><b>Yes</b></span></label><label class="opt"><input type="radio" name="journal_habit" value="Sometimes" required><span><b>Sometimes</b></span></label><label class="opt"><input type="radio" name="journal_habit" value="No" required><span><b>No</b></span></label></div></fieldset>
+    </div>
+    <div class="step" data-step="4">
+      <h3 tabindex="-1">Two quick questions</h3>
+      <p class="lede">“Not sure” is a fine answer. It tells us where to start.</p>
+      <fieldset><legend>Your account is $10,000 and you risk 1%. You buy at $50 with a stop at $48. How many shares?</legend><div class="pills"><label class="opt"><input type="radio" name="check_size" value="50" required><span><b>50</b></span></label><label class="opt"><input type="radio" name="check_size" value="100" required><span><b>100</b></span></label><label class="opt"><input type="radio" name="check_size" value="200" required><span><b>200</b></span></label><label class="opt"><input type="radio" name="check_size" value="Not sure" required><span><b>Not sure</b></span></label></div></fieldset><fieldset><legend>You buy at $30 with a stop order at $28. Next morning it opens at $25. What happens?</legend><div class="pills"><label class="opt"><input type="radio" name="check_gap" value="It sells at about $25" required><span><b>It sells at about $25</b></span></label><label class="opt"><input type="radio" name="check_gap" value="It sells at $28" required><span><b>It sells at $28</b></span></label><label class="opt"><input type="radio" name="check_gap" value="It waits to get back to $28" required><span><b>It waits to get back to $28</b></span></label><label class="opt"><input type="radio" name="check_gap" value="Not sure" required><span><b>Not sure</b></span></label></div></fieldset>
+    </div>
+    <div class="step" data-step="5">
+      <h3 tabindex="-1">In your words</h3>
+      <p class="lede">A few sentences each is plenty.</p>
+      <label class="field"><span>What’s the biggest problem in your trading right now?</span><textarea name="problem" rows="4" required minlength="30" maxlength="400"></textarea></label><label class="field"><span>Describe a recent trade you’d do differently <small>(optional)</small></span><textarea name="recent" rows="4" maxlength="400"></textarea></label><label class="field"><span>What would make the meeting worth it?</span><textarea name="goal" rows="3" required maxlength="200"></textarea></label>
+    </div>
+    <div class="step" data-step="6">
+      <h3 tabindex="-1">How to reach you</h3>
+      <p class="lede">We use your answers to prepare, and to decide whether a consultation suits you.</p>
+      <div class="two"><label class="field"><span>First name</span><input name="first_name" autocomplete="given-name" required pattern=".*\S.*" maxlength="60"></label><label class="field"><span>Surname</span><input name="surname" autocomplete="family-name" required pattern=".*\S.*" maxlength="60"></label><label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="150"></label><label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required pattern="(?:\D*\d){7,}\D*" title="Enter a phone number with at least 7 digits" maxlength="30"></label><label class="field full"><span>Where did you find this page?</span><select name="found" required><option value="">Choose one</option><option>YouTube</option><option>Instagram</option><option>Twitch</option><option>Kick</option><option>Google search</option><option>Referral</option><option>Other</option></select></label><label class="field full" id="referral" hidden><span>Who referred you?</span><input name="referrer" required disabled pattern=".*\S.*" maxlength="100"></label><label class="field full"><span>Best days and times to meet, with your time zone <small>(optional)</small></span><input name="times" maxlength="100"></label></div><label class="agree"><input type="checkbox" name="agree" required><span>I understand consultations are education, not financial advice.</span></label><p class="form-legal">Read our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a>.</p>
+    </div>
+    <button type="button" class="button next" id="next">Continue</button>
+    <div class="stopped" id="stopped" hidden>
+      <h3 tabindex="-1">Not quite yet</h3>
+      <p class="lede">Consultations are built around trades you’ve already placed. Start with the <a href="#plan">share sizing calculator</a> and the <a href="#score">trade page</a>, then come back after your first real trades.</p>
+      <button type="button" class="button next" id="change">Change my answer</button>
+    </div>
+    <div class="send" id="send" hidden>
+      <h3 tabindex="-1">One more step: send your request</h3>
+      <p class="lede">It isn’t sent until you send the email.</p>
+      <a class="button next" id="mail" href="mailto:hello@blueprinttrades.com" target="_blank" rel="noopener">Open email to send</a>
+      <p id="long" hidden>Your answers are too long to fill in automatically. Copy them below and paste them into the email.</p>
       <p>No email app opened? Copy this and send it to <b>hello@blueprinttrades.com</b>.</p>
       <textarea id="message" rows="12" readonly aria-label="Your consultation request"></textarea>
-      <p><button type="button" id="copy">Copy request</button> <span id="copied" role="status"></span></p>
+      <p><button type="button" class="plain" id="copy">Copy request</button> <button type="button" class="plain" id="edit">Edit answers</button> <span id="copied" role="status"></span></p>
     </div>
   </form>
 </section>
@@ -193,6 +216,7 @@
       <div class="notice">
         <p>Blueprint Trades provides education only. Nothing here is financial or investment advice or a recommendation to buy or sell anything. Trading carries a high risk of loss, and you can lose all the money you put in. Past results do not guarantee future results.</p>
         <p>This site uses Whop analytics to record visits and which visits lead to purchases.</p>
+        <p class="legal-links"><a href="terms.html">Terms and Conditions</a> <a href="privacy.html">Privacy Policy</a></p>
       </div>
     </div>
   </div>
