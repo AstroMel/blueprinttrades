@@ -78,7 +78,7 @@ function showScreen(screen, move = true) {
   if (!move) return;
   const heading = (asking ? steps[screen] : $(screen)).querySelector("h3");
   heading.focus({ preventScroll: true });
-  form.scrollIntoView({ block: "start" });
+  if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: "start" });
 }
 
 // True when every answer on this step is valid; otherwise points at the first that isn't.
