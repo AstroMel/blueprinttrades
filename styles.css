@@ -68,6 +68,33 @@ a:hover{text-decoration-thickness:2px}
 .button{display:inline-block;padding:13px 22px 14px;background:var(--green);color:var(--ground);font-weight:600;text-decoration:none;border-radius:3px}
 .button:hover{background:#6ee997}
 
+/* Landing: the journal opening in 3D, money streaming out. No background of its own.
+   journal3d.js moves it; without the script it shows the closed book. */
+.opening{position:relative}
+.scene{--w:clamp(150px,min(23vw,34svh),320px);--h:calc(var(--w) * 1.394);--ring:calc(var(--h) / 18);position:relative;height:clamp(400px,calc(100svh - 260px),760px);perspective:1500px;perspective-origin:50% 64%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scene:focus-visible{outline-offset:-6px}
+.book3d,.money{position:absolute;left:50%;top:64%;width:0;height:0}
+.book3d{transform-style:preserve-3d;transform:translateX(calc(var(--w) / -2)) rotateX(16deg) rotateY(-20deg) rotateZ(-3deg)}
+.book3d>*{position:absolute;left:0;top:calc(var(--h) / -2);width:var(--w);height:var(--h)}
+.board{transform:translateZ(-16px);border-radius:3px 12px 12px 3px;background:#1a1f5c;box-shadow:0 10px 18px #0009}
+.book3d>.sheet{transform:translateZ(var(--z,-.5px));width:calc(var(--w) - 4px);height:calc(var(--h) - 6px);margin-top:3px;border-radius:2px 7px 7px 2px;background:#e8e9e4;border:1px solid #b9bcb6}
+.book3d>.sheet.top{background:linear-gradient(90deg,#0004,#0000 14%),url(images/journal-page-right.jpg) center/cover,#ece6d6;background-blend-mode:multiply}
+.leaf{transform-origin:0 50%;transform-style:preserve-3d}
+.leaf.page{transform:translateZ(1px)}
+.leaf.cover{transform:translateZ(3px)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{transform:translateZ(.3px);border-radius:3px 10px 10px 3px;background:linear-gradient(90deg,#0004,#0000 14%),url(images/journal-page-right.jpg) center/cover,#ece6d6;background-blend-mode:multiply}
+.face.rear{transform:rotateY(180deg) translateZ(.3px);border-radius:10px 3px 3px 10px;background:linear-gradient(270deg,#0004,#0000 14%),url(images/journal-page-left.jpg) center/cover,#ece6d6;background-blend-mode:multiply}
+.cover .face.front{background:linear-gradient(115deg,#0000 35%,#ffffff1f 48%,#0000 62%),url(images/journal-cover.jpg) center/cover;background-blend-mode:normal}
+.face::after{content:"";position:absolute;top:0;bottom:0;width:4.2%;background:linear-gradient(#0000 24%,#04050a 24% 78%,#0000 78%) top/100% var(--ring) repeat-y}
+.face.front::after{left:2.6%}
+.face.rear::after{right:2.6%}
+.book3d>.wire{left:calc(var(--w) * -.056);width:calc(var(--w) * .11);transform:translateZ(7px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M6 15Q30 9 54 11M6 29Q30 23 54 25' stroke='%236e521c' stroke-width='9'/%3E%3Cpath d='M6 15Q30 9 54 11M6 29Q30 23 54 25' stroke='%23d9b456' stroke-width='6'/%3E%3Cpath d='M9 13Q30 8 51 10M9 27Q30 22 51 24' stroke='%23f7e2a0' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") top/100% var(--ring) repeat-y}
+.money{pointer-events:none}
+.bill{position:absolute;left:calc(var(--w) * -.13);top:calc(var(--w) * -.061);width:calc(var(--w) * .26);height:calc(var(--w) * .122);border-radius:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56'%3E%3Crect width='120' height='56' rx='6' fill='%23178a45'/%3E%3Crect x='6' y='6' width='108' height='44' rx='3' fill='none' stroke='%23d6fbe3' stroke-width='2'/%3E%3Ccircle cx='60' cy='28' r='17' fill='%23d6fbe3'/%3E%3Cg font-family='Georgia,serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='60' y='38' font-size='28' fill='%230f5c30'%3E$%3C/text%3E%3Cg font-size='15' fill='%23d6fbe3'%3E%3Ctext x='19' y='24'%3E$%3C/text%3E%3Ctext x='101' y='43'%3E$%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/100% 100%;box-shadow:0 6px 14px #0008;opacity:0;will-change:transform,opacity}
+.bill.pale{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56'%3E%3Crect width='120' height='56' rx='6' fill='%2327b85a'/%3E%3Crect x='6' y='6' width='108' height='44' rx='3' fill='none' stroke='%23d6fbe3' stroke-width='2'/%3E%3Ccircle cx='60' cy='28' r='17' fill='%23d6fbe3'/%3E%3Cg font-family='Georgia,serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='60' y='38' font-size='28' fill='%230f5c30'%3E$%3C/text%3E%3Cg font-size='15' fill='%23d6fbe3'%3E%3Ctext x='19' y='24'%3E$%3C/text%3E%3Ctext x='101' y='43'%3E$%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+@media (max-width:620px){.scene{--w:min(45vw,30svh);height:clamp(340px,52svh,460px)}}
+
 /* Sections on paper */
 section.wrap{padding-top:clamp(72px,8vw,120px)}
 .intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 40px;margin-bottom:34px}
