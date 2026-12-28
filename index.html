@@ -139,7 +139,12 @@
     </div>
     <div class="spread">
       <div class="cover">
-        <img src="images/journal-cover.webp" width="900" height="1254" loading="lazy" alt="Cover of the Trading Journal: a bull and a bear facing each other over a candlestick chart, with the line “Master yourself, to master the market.”">
+        <div class="book">
+          <div class="back" aria-hidden="true"></div>
+          <div class="leaves" aria-hidden="true"></div>
+          <div class="spine" aria-hidden="true"><span>Trading Journal</span></div>
+          <img src="images/journal-cover.webp" width="900" height="1254" loading="lazy" alt="Cover of the Trading Journal: a bull and a bear facing each other over a candlestick chart, with the line “Master yourself, to master the market.”">
+        </div>
         <blockquote>
           <p>“I won’t promise you profitability, no one can.”</p>
           <footer>From the back cover</footer>
@@ -164,10 +169,10 @@
           <p class="key">26–30 is an A, 20–25 a B, 14–19 a C. Below 14 needs improvement.</p>
           <h4>Then four questions</h4>
           <ul>
-            <li>Did I follow my trading plan?</li>
-            <li>Did emotions influence decisions?</li>
-            <li>Did I respect stop-loss and risk rules?</li>
-            <li>What can be improved next trade?</li>
+            <li><label><span>Did I follow my trading plan?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
+            <li><label><span>Did emotions influence decisions?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
+            <li><label><span>Did I respect stop-loss and risk rules?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
+            <li><label><span>What can be improved next trade?</span><input type="text" autocomplete="off" maxlength="120"></label></li>
           </ul>
         </div>
       </form>
