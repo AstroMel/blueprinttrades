@@ -74,6 +74,7 @@ function answer(name) {
 function prepare() {
   const lines = LABELS.filter(([name]) => answer(name)).map(([name, label]) => `${label}: ${answer(name)}`);
   lines.push("Understands this is education, not financial advice: Yes");
+  lines.push("Agrees to the Terms and Conditions (updated December 28, 2026): Yes");
   message.value = lines.join("\n");
   const subject = encodeURIComponent(`Consultation request from ${answer("first_name")} ${answer("surname")}`);
   const body = encodeURIComponent(lines.join("\r\n"));
