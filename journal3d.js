@@ -87,7 +87,7 @@
     update();
   }
 
-  scene.addEventListener("click", toggle);
+  book.addEventListener("click", toggle);   // the journal itself, not the space round it
   scene.addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
   });

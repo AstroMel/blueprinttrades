@@ -72,9 +72,10 @@ a:hover{text-decoration-thickness:2px}
    journal3d.js moves it; without the script it shows the closed book. */
 .stage{display:flex;flex-direction:column;min-height:calc(100svh - 40px)}
 .opening{position:relative;display:flex;flex-direction:column;flex:1}
-.scene{--w:clamp(150px,min(23vw,34svh),320px);--h:calc(var(--w) * 1.394);--ring:calc(var(--h) / 18);position:relative;flex:1;min-height:400px;perspective:1500px;perspective-origin:50% 64%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scene{--w:clamp(150px,min(23vw,34svh),320px);--h:calc(var(--w) * 1.394);--ring:calc(var(--h) / 18);position:relative;flex:1;min-height:400px;perspective:1500px;perspective-origin:50% 64%;-webkit-tap-highlight-color:transparent}
 .scene:focus-visible{outline-offset:-6px}
 .book3d,.money{position:absolute;left:50%;top:64%;width:0;height:0}
+.book3d>*{cursor:pointer}
 .book3d{transform-style:preserve-3d;transform:translateX(calc(var(--w) / -2)) rotateX(16deg) rotateY(-20deg) rotateZ(-3deg)}
 .book3d>*{position:absolute;left:0;top:calc(var(--h) / -2);width:var(--w);height:var(--h)}
 .board{transform:translateZ(-16px);border-radius:3px 12px 12px 3px;background:#1a1f5c;box-shadow:0 10px 18px #0009}
