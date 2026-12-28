@@ -120,18 +120,13 @@ section.wrap{padding-top:clamp(72px,8vw,120px)}
 .consult input,.consult select,.consult textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #5d6b63;border-radius:3px;background:#fff;color:var(--ink);font:400 18px/1.4 "National Park",ui-rounded,system-ui,sans-serif}
 .consult select{height:47px}
 .consult textarea{resize:vertical}
+.consult label.tick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.consult .tick input{flex:none;width:22px;height:22px;margin:0;padding:0;accent-color:var(--green)}
 .consult button{font:600 18px "National Park",ui-rounded,system-ui,sans-serif;cursor:pointer}
 .consult .button{border:0}
 .send{padding:20px;border:2px solid var(--drawn);border-radius:3px;background:#fff}
 .send p{margin-top:10px}
 #copy{padding:8px 14px;border:1px solid var(--drawn);border-radius:3px;background:#fff;color:var(--ink)}
-
-/* The rules, set as large as they were written */
-.rules{list-style:none;counter-reset:rule;border-bottom:1px solid var(--drawn)}
-.rules li{counter-increment:rule;display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);align-items:baseline;padding:18px 0 20px;border-top:1px solid var(--drawn)}
-.rules li::before{content:counter(rule);font-size:22px;font-weight:500;color:var(--drawn)}
-.rules h3{font-size:clamp(26px,2.9vw,40px);font-weight:300;line-height:1.1;letter-spacing:-.008em}
-.rules p{font-size:19px;text-wrap:pretty}
 
 /* The journal, listed like a product in a shop: photos beside the details */
 .journal{margin-top:clamp(80px,9vw,136px);background:#fff;color:var(--ink)}
@@ -195,7 +190,7 @@ tbody th,tbody td{position:relative;padding:15px 16px 15px 0;font-weight:400;ver
 td svg{display:block;width:24px;height:24px;margin-top:1px;color:var(--drawn)}
 
 /* Footer */
-body>footer{margin-top:clamp(80px,9vw,136px)}
+body>footer{margin-top:0}
 body>footer .wrap{padding-block:clamp(64px,7vw,104px) 40px}
 .ask p{margin-top:16px;font-size:clamp(20px,2.2vw,28px)}
 .titleblock{display:grid;grid-template-columns:28% 1fr;margin-top:clamp(56px,7vw,104px);border:1px solid var(--green)}
@@ -236,8 +231,6 @@ body>footer .wrap{padding-block:clamp(64px,7vw,104px) 40px}
   .top nav{gap:4px 18px;flex-wrap:wrap}
   .consult,.consult fieldset{grid-template-columns:minmax(0,1fr)}
   .consult fieldset{padding-inline:14px}
-  .rules li{grid-template-columns:34px minmax(0,1fr)}
-  .rules li p{grid-column:2;margin-top:4px;font-size:17px}
   .page tbody tr{display:grid;padding:8px 0 4px}
   .page tbody th,.page tbody td{width:auto;padding:0 10px;font-size:17px}
   .page [role=radiogroup]{max-width:300px;margin-left:-4px}

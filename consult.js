@@ -15,20 +15,29 @@ function syncReferral() {
 }
 
 const LABELS = {
-  name: "Name", email: "Email", phone: "Phone", instagram: "Instagram", tiktok: "TikTok",
-  youtube: "YouTube", x: "X (Twitter)", other_social: "Other page", found: "Found the page through",
-  referrer: "Referred by", help: "Wants help with",
+  first_name: "First name", surname: "Surname", email: "Email", phone: "Phone",
+  instagram: "Instagram", youtube: "YouTube", other_social: "Other page",
+  found: "Found the page through", referrer: "Referred by",
+  help: "Wants help with", details: "Anything else",
 };
+
+// What goes in the email for one field; the help choices are a set of tick boxes.
+function answer(name) {
+  if (name === "help") {
+    return [...form.querySelectorAll("input[name=help]:checked")].map(box => box.value).join(", ");
+  }
+  return field(name).disabled ? "" : field(name).value.trim();
+}
 
 function prepare() {
   syncReferral();
   if (!form.reportValidity()) return;
   const lines = Object.entries(LABELS)
-    .filter(([name]) => !field(name).disabled && field(name).value.trim())
-    .map(([name, label]) => `${label}: ${field(name).value.trim()}`);
+    .filter(([name]) => answer(name))
+    .map(([name, label]) => `${label}: ${answer(name)}`);
   message.value = lines.join("\n");
   document.getElementById("mail").href = "mailto:hello@blueprinttrades.com"
-    + "?subject=" + encodeURIComponent("Consultation request from " + field("name").value.trim())
+    + "?subject=" + encodeURIComponent(`Consultation request from ${answer("first_name")} ${answer("surname")}`)
     + "&body=" + encodeURIComponent(lines.join("\r\n"));
   copied.textContent = "";
   send.hidden = false;
