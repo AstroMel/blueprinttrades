@@ -1,20 +1,21 @@
-/* Two kinds of print, in the brand green: green lines on black for the plan, the
-   journal and the footer, dark green lines on white for the sections between.
-   Red pencil marks the stop and nothing else. */
+/* Blueprint Trades | Cobalt. Keep gain and loss colors distinct in the chart. */
 @font-face{font-family:"National Park";src:url(fonts/national-park.woff2) format("woff2");font-weight:200 800;font-display:swap}
 
 @font-face{font-family:"Cinzel";src:url(fonts/cinzel-900.woff2) format("woff2");font-weight:900;font-display:swap}
 
 :root{
-  --ground:#010505;
-  --green:#2bd464;
+  --ground:#081b62;
+  --brand:#7faaff;
+  --cobalt:#123dbc;
+  --accent:#b6e6ff;
+  --on-accent:#071b51;
+  --muted:#e0e9ff;
   --chalk:#fff;
-  --pencil-on-ground:#ff8d73;
-  --paper:#eff3f0;
-  --ink:#0b1a12;
-  --drawn:#007a3d;
-  --faint:#b3cfbf;
-  --pencil:#c9361f;
+  --paper:#f5f8ff;
+  --ink:#0b1851;
+  --drawn:#123dbc;
+  --legal-rule:#a4b7e1;
+  --legal-muted:#40517d;
   --gutter:clamp(20px,4.5vw,64px);
 }
 *{box-sizing:border-box}
@@ -34,9 +35,9 @@ a:hover{text-decoration-thickness:2px}
 .print{background:var(--ground);color:var(--chalk);overflow:clip}
 
 /* Ticker tape. The height is set up front so the page does not jump when it loads. */
-.tape{display:flex;align-items:stretch;min-height:66px;border-bottom:1px solid #2bd46455}
-.tape .when{flex:none;display:flex;flex-direction:column;justify-content:center;padding:6px 14px;border-right:1px solid #2bd46455;font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tape .when b{color:var(--green);font-size:16px;font-weight:600}
+.tape{display:flex;align-items:stretch;min-height:66px;border-bottom:1px solid #7faaff55}
+.tape .when{flex:none;display:flex;flex-direction:column;justify-content:center;padding:6px 14px;border-right:1px solid #7faaff55;font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tape .when b{color:var(--brand);font-size:16px;font-weight:600}
 .tape .tradingview-widget-container{flex:1;min-width:0}
 .tape .tradingview-widget-container__widget{min-height:46px}
 .tape .tradingview-widget-copyright{padding-right:10px;text-align:right;font-size:11px;line-height:18px;opacity:.75}
@@ -44,29 +45,31 @@ a:hover{text-decoration-thickness:2px}
 
 /* Header */
 .top{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:22px}
-.brand{display:inline-flex;align-items:center;gap:14px;color:var(--green);text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:14px;color:var(--brand);text-decoration:none}
 .brand svg{fill:currentColor}
 .mark{width:36px;height:43px}
 .wordmark{width:164px;height:33px}
 .top nav{display:flex;gap:clamp(18px,2.5vw,36px)}
 .top nav a{padding-block:10px;text-decoration:none}
 .top nav a:hover{text-decoration:underline}
+.top nav a:hover,.notice a:hover{color:var(--accent)}
 
 /* Hero: the headline on the left, the consultation form on the right. The grid
    lines behind them are the same ones the site has always had. */
 .stage{background:
-    linear-gradient(#2bd4643d 1px,#0000 1px) 0 92px/160px 160px,
-    linear-gradient(90deg,#2bd4643d 1px,#0000 1px) calc(50% + 49px) 0/160px 160px,
-    linear-gradient(#2bd4641c 1px,#0000 1px) 0 92px/32px 32px,
-    linear-gradient(90deg,#2bd4641c 1px,#0000 1px) calc(50% + 49px) 0/32px 32px,
+    linear-gradient(#7faaff2b 1px,#0000 1px) 0 92px/160px 160px,
+    linear-gradient(90deg,#7faaff2b 1px,#0000 1px) calc(50% + 49px) 0/160px 160px,
+    linear-gradient(#7faaff12 1px,#0000 1px) 0 92px/32px 32px,
+    linear-gradient(90deg,#7faaff12 1px,#0000 1px) calc(50% + 49px) 0/32px 32px,
     var(--ground)}
 .hero{--right:460px;display:grid;grid-template-columns:minmax(0,1fr) var(--right);align-items:start;column-gap:clamp(40px,6vw,96px);padding-bottom:clamp(96px,10vw,144px);min-height:620px}
 .pitch{padding-top:26px}
 .pitch h1{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:clamp(34px,4.9vw,66px);line-height:1.1;letter-spacing:.01em;text-transform:uppercase}
-.pitch h1::after{content:"";display:block;width:88px;height:5px;margin-top:22px;background:var(--green)}
+.pitch h1::after{content:"";display:block;width:88px;height:5px;margin-top:22px;background:var(--accent)}
 .pitch p{max-width:30ch;margin:20px 0 0;font-size:23px;font-weight:500;line-height:1.4}
-.button{display:inline-block;padding:13px 22px 14px;background:var(--green);color:var(--ground);font-weight:600;text-decoration:none;border-radius:3px}
-.button:hover{background:#6ee997}
+.button{display:inline-block;padding:13px 22px 14px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;border-radius:3px}
+.button:hover{background:#d8f3ff}
+.button:focus-visible{outline-color:var(--chalk)}
 
 /* Landing: the journal opening in 3D, money streaming out. No background of its own.
    journal3d.js moves it; without the script it shows the closed book. */
@@ -95,13 +98,13 @@ a:hover{text-decoration-thickness:2px}
 .flight{position:absolute;left:0;top:-130px;width:100%;height:calc(100% + 130px);pointer-events:none}
 @media (max-width:620px){.scene{--w:min(45vw,30svh);min-height:360px}.book3d{top:58%}.scene{perspective-origin:50% 58%}}
 
-/* Booking: its own deep green band under a bright rule, apart from the black landing */
-.booking{overflow:clip;border-top:4px solid var(--green);background:#0d3d27;color:var(--chalk)}
+/* Booking on cobalt, separated from the navy landing by a blue rule */
+.booking{overflow:clip;border-top:4px solid var(--brand);background:var(--cobalt);color:var(--chalk)}
 .booking .hero{padding-top:clamp(96px,10vw,144px)}
-.booking .book .intro p{color:#cfe0d6}
+.booking .book .intro p{color:var(--muted)}
 @media (max-width:1040px){.booking .hero{padding-top:72px}}
 /* The example chart fills whatever height is left beside the form. */
-.pitch .chart{position:relative;flex:1;min-height:480px;max-height:640px;margin-top:28px;border:1px solid #2bd46440;border-radius:12px;background:#06140d;overflow:hidden;touch-action:pan-y;cursor:crosshair}
+.pitch .chart{position:relative;flex:1;min-height:480px;max-height:640px;margin-top:28px;border:1px solid #7faaff40;border-radius:12px;background:var(--ground);overflow:hidden;touch-action:pan-y;cursor:crosshair}
 .chart svg{position:absolute;inset:0;width:100%;height:100%;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
 
 /* Sections on paper */
@@ -113,57 +116,57 @@ section.wrap{padding-top:clamp(72px,8vw,120px)}
 .book{min-width:0}
 .book .intro{display:block;margin:0 0 12px}
 .book h2{font-size:30px;font-weight:500}
-.book .intro p{margin-top:2px;font-size:16px;color:#a9bbb1}
-.consult{color-scheme:dark;padding:14px 20px 16px;background:#07100c;color:var(--chalk);border:1px solid #2bd46466;border-radius:16px;box-shadow:0 24px 60px -30px #000;scroll-margin-top:16px}
+.book .intro p{margin-top:2px;font-size:16px;color:var(--muted)}
+.consult{color-scheme:dark;padding:14px 20px 16px;background:var(--ground);color:var(--chalk);border:1px solid #b6e6ff88;border-radius:16px;box-shadow:0 24px 60px -30px #000;scroll-margin-top:16px}
 .consult [hidden]{display:none!important}
-.consult .bar{display:flex;align-items:center;gap:14px;margin-bottom:10px;font-size:14px;color:#a9bbb1}
-.consult progress{flex:1;height:4px;border:0;border-radius:4px;overflow:hidden;background:#17261e;appearance:none;-webkit-appearance:none}
-.consult progress::-webkit-progress-bar{background:#17261e}
-.consult progress::-webkit-progress-value{background:var(--green);border-radius:4px}
-.consult progress::-moz-progress-bar{background:var(--green);border-radius:4px}
-.consult .back{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-block:-8px;padding:0;border:0;border-radius:50%;background:#17261e;color:var(--chalk)}
+.consult .bar{display:flex;align-items:center;gap:14px;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.consult progress{flex:1;height:4px;border:0;border-radius:4px;overflow:hidden;background:#1d378a;appearance:none;-webkit-appearance:none}
+.consult progress::-webkit-progress-bar{background:#1d378a}
+.consult progress::-webkit-progress-value{background:var(--accent);border-radius:4px}
+.consult progress::-moz-progress-bar{background:var(--accent);border-radius:4px}
+.consult .back{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-block:-8px;padding:0;border:0;border-radius:50%;background:#1d378a;color:var(--chalk)}
 .consult .back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .consult h3{font-size:23px;font-weight:500;line-height:1.2;text-wrap:balance}
 .consult h3:focus{outline:none}
-.consult .lede{margin-top:4px;font-size:16px;color:#a9bbb1}
-.consult a:not(.button){color:var(--green)}
+.consult .lede{margin-top:4px;font-size:16px;color:var(--muted)}
+.consult a:not(.button){color:var(--accent)}
 .consult fieldset{margin:22px 0 0;padding:0;border:0;min-width:0}
 .consult legend{padding:0;font-weight:600;font-size:18px;line-height:1.35}
-.consult small{font-weight:400;font-size:16px;color:#a9bbb1}
-.consult .help{margin-top:2px;font-size:15px;color:#a9bbb1}
+.consult small{font-weight:400;font-size:16px;color:var(--muted)}
+.consult .help{margin-top:2px;font-size:15px;color:var(--muted)}
 .consult .cards{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .consult .cards .opt:last-child:nth-child(odd){grid-column:1/-1}
 .consult .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .consult .opt{position:relative;display:block}
 .consult .opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.consult .opt span{display:block;border:1px solid #2bd46455;background:var(--ground)}
+.consult .opt span{display:block;border:1px solid #7faaff55;background:var(--ground)}
 .consult .cards span{display:flex;align-items:center;height:100%;min-height:44px;padding:5px 12px;border-radius:10px;font-size:15px;line-height:1.2}
 .consult .cards b{font-weight:500}
 .consult .pills span{padding:7px 14px 8px;border-radius:999px;font-size:16px}
 .consult .pills b{font-weight:500}
-.consult .opt:hover span{border-color:var(--green)}
-.consult .opt input:checked+span{border-color:var(--green);background:#12432a;box-shadow:inset 0 0 0 1px var(--green)}
+.consult .opt:hover span{border-color:var(--accent)}
+.consult .opt input:checked+span{border-color:var(--accent);background:#234aa4;box-shadow:inset 0 0 0 1px var(--accent)}
 .consult .opt input:focus-visible+span{outline:3px solid var(--chalk);outline-offset:2px}
 .consult .cal{max-width:420px;margin-top:10px}
 .consult .month-head{display:flex;align-items:center;justify-content:space-between}
-.consult .month-head button{width:36px;height:36px;border:0;border-radius:50%;background:#17261e;color:var(--chalk)}
+.consult .month-head button{width:36px;height:36px;border:0;border-radius:50%;background:#1d378a;color:var(--chalk)}
 .consult .month-head button:disabled{opacity:.35;cursor:default}
 .consult .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;text-align:center}
-.consult .days i{font-style:normal;font-size:14px;color:#a9bbb1}
-.consult .days s{text-decoration:none;line-height:40px;color:#5d7066}
+.consult .days i{font-style:normal;font-size:14px;color:var(--muted)}
+.consult .days s{text-decoration:none;line-height:40px;color:#a9bbed}
 .consult .days .opt span{height:40px;line-height:38px;border-radius:10px}
-.consult .days .opt input:checked+span{background:var(--green);color:var(--ground)}
+.consult .days .opt input:checked+span{background:var(--accent);color:var(--on-accent)}
 .consult .field{display:block;min-width:0;margin-top:18px;font-weight:600}
-.consult .field input,.consult select,.consult textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #2bd46466;border-radius:10px;background:var(--ground);color:var(--chalk);font:400 18px/1.4 "National Park",ui-rounded,system-ui,sans-serif}
+.consult .field input,.consult select,.consult textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #b6e6ff88;border-radius:10px;background:var(--ground);color:var(--chalk);font:400 18px/1.4 "National Park",ui-rounded,system-ui,sans-serif}
 .consult select{height:47px}
 .consult textarea{resize:vertical}
 .consult .two{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:end}
 .consult .two .full{grid-column:1/-1}
 .consult .agree{display:flex;align-items:flex-start;gap:12px;margin-top:20px;cursor:pointer}
-.consult .agree input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--green)}
+.consult .agree input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent)}
 .consult button{font:600 18px "National Park",ui-rounded,system-ui,sans-serif;cursor:pointer}
 .consult .next{display:block;width:100%;margin-top:12px;padding-block:11px 12px;border:0;border-radius:999px;text-align:center}
-.consult .plain{padding:9px 18px;border:1px solid var(--green);border-radius:999px;background:none;color:var(--chalk);font-size:16px}
+.consult .plain{padding:9px 18px;border:1px solid var(--accent);border-radius:999px;background:none;color:var(--chalk);font-size:16px}
 .send p{margin-top:14px}
 #copy{margin-bottom:8px}
 
@@ -171,10 +174,10 @@ section.wrap{padding-top:clamp(72px,8vw,120px)}
 .journal{background:#fff;color:var(--ink)}
 .journal .wrap{padding-block:clamp(96px,10vw,144px)}
 .product{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,4vw,60px);align-items:start}
-#shot{display:block;width:100%;height:auto;aspect-ratio:3/2;border:1px solid #e3e6e4}
+#shot{display:block;width:100%;height:auto;aspect-ratio:3/2;border:1px solid #dce4f7}
 .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
-.thumbs a{display:block;border:1px solid #d5dad7}
-.thumbs a[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.thumbs a{display:block;border:1px solid #c6d3ec}
+.thumbs a[aria-current=true]{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
 .thumbs img{display:block;width:100%;height:auto;aspect-ratio:3/2}
 .details h2{font-size:clamp(34px,3.4vw,48px)}
 .details>p{margin-top:14px}
@@ -196,9 +199,9 @@ td svg{display:block;width:24px;height:24px;margin-top:1px;color:var(--drawn)}
 /* Footer */
 body>footer{margin-top:0}
 body>footer .wrap{padding-block:clamp(96px,10vw,144px) 40px}
-.titleblock{display:grid;grid-template-columns:28% 1fr;border:1px solid var(--green)}
+.titleblock{display:grid;grid-template-columns:28% 1fr;border:1px solid var(--brand)}
 .titleblock>*{padding:24px}
-.titleblock .notice{max-width:none;border-left:1px solid var(--green);font-size:16px}
+.titleblock .notice{max-width:none;border-left:1px solid var(--brand);font-size:16px}
 .notice p+p{margin-top:10px}
 .titleblock .brand{align-items:center}
 .policies{margin:24px 0}
@@ -225,7 +228,7 @@ body>footer .wrap{padding-block:clamp(96px,10vw,144px) 40px}
   thead th:last-child,tbody td:last-child{padding-right:0}
   tbody th,tbody td{font-size:16px;line-height:1.3;padding-right:8px}
   .titleblock{grid-template-columns:1fr}
-  .titleblock .notice{border-left:0;border-top:1px solid var(--green)}
+  .titleblock .notice{border-left:0;border-top:1px solid var(--brand)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -238,7 +241,9 @@ body>footer .wrap{padding-block:clamp(96px,10vw,144px) 40px}
 .legal p{margin:0 0 14px;overflow-wrap:break-word}
 .legal ul{margin:0 0 14px;padding-left:22px}
 .legal li{margin-bottom:6px}
-.legal-logo{mix-blend-mode:multiply;display:block;width:min(260px,70%);height:auto;margin-bottom:28px}
+.legal a{color:var(--drawn)}
+.legal a:hover{color:var(--ink)}
+.legal-logo{display:block;width:min(260px,70%);height:auto;margin-bottom:28px}
 .legal-nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:40px}
 
 /* Consultation section: the form runs the full height beside the chart. */
@@ -249,8 +254,8 @@ body>footer .wrap{padding-block:clamp(96px,10vw,144px) 40px}
 .booking .consult .step{flex:1;display:flex;flex-direction:column}
 .booking .consult .cards{flex:1;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:10px;margin-top:16px}
 .booking .consult .cards span{min-height:58px;gap:14px;padding:10px 16px;font-size:18px}
-.booking .consult .cards span::before{content:"";flex:none;width:18px;height:18px;border:2px solid #2bd46488;border-radius:6px}
-.booking .consult .cards input:checked+span::before{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.500 7.500l3 3 6-7' fill='none' stroke='%23010505' stroke-width='2.400'/%3E%3C/svg%3E") center/100% no-repeat}
+.booking .consult .cards span::before{content:"";flex:none;width:18px;height:18px;border:2px solid #b6e6ffbd;border-radius:6px}
+.booking .consult .cards input:checked+span::before{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.500 7.500l3 3 6-7' fill='none' stroke='%23071b51' stroke-width='2.400'/%3E%3C/svg%3E") center/100% no-repeat}
 .booking .consult .step fieldset{margin-top:clamp(24px,4vh,40px)}
 .booking .consult .pills span{padding:10px 18px 11px}
 .booking .consult .next{margin-top:auto;padding-block:15px 16px}
@@ -262,16 +267,17 @@ body>footer .wrap{padding-block:clamp(96px,10vw,144px) 40px}
   .booking .pitch .chart{flex:none;height:500px}
 }
 
-/* See-through: the chart and the consultation form sit straight on the section's green. */
+/* See-through: the chart and the consultation form sit directly on cobalt. */
 .booking .pitch .chart{background:none;border:0;border-radius:0}
 .booking .consult{padding:8px 0 0;background:none;border:0;border-radius:0;box-shadow:none}
 .booking .consult .opt span,.booking .consult textarea,.booking .consult .field input{background:transparent}
-.booking .consult .opt span,.booking .consult textarea,.booking .consult select,.booking .consult .field input{border-color:#2bd46499}
+.booking .consult .opt span,.booking .consult textarea,.booking .consult select,.booking .consult .field input{border-color:#b6e6ffaa}
 .booking .consult select{background-color:transparent}
-.booking .consult select option{background:#0d3d27}
-.booking .consult .opt input:checked+span{background:#2bd4642e;border-color:var(--green)}
-.booking .consult .days .opt input:checked+span{background:var(--green)}
-.booking .consult .lede,.booking .consult .help,.booking .consult small,.booking .consult .bar,.booking .consult .days i{color:#cfe0d6}
-.booking .consult .days s{color:#7d9a8b}
+.booking .consult :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+.booking .consult select option{background:var(--cobalt)}
+.booking .consult .opt input:checked+span{background:#b6e6ff21;border-color:var(--accent)}
+.booking .consult .days .opt input:checked+span{background:var(--accent)}
+.booking .consult .lede,.booking .consult .help,.booking .consult small,.booking .consult .bar,.booking .consult .days i{color:var(--muted)}
+.booking .consult .days s{color:#b5caff}
 .booking .consult progress,.booking .consult .back,.booking .consult .month-head button{background-color:#ffffff24}
 .booking .consult progress::-webkit-progress-bar{background:#ffffff24}

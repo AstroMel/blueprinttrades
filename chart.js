@@ -3,7 +3,7 @@
 {
 const box = document.getElementById("chart");
 const NS = "http://www.w3.org/2000/svg";
-const UP = "#2bd464", DOWN = "#ff6b57", GOLD = "#f5c451", VIOLET = "#b78bff", BLUE = "#53b4ff", MUTED = "#c3d6cb";
+const UP = "#44e39b", DOWN = "#ffab9c", GOLD = "#f5c451", VIOLET = "#dfc3ff", BLUE = "#83d7ff", MUTED = "#e0e9ff";
 
 /* ---------- five-minute candles, the same on every visit ---------- */
 let seed = 4711;
@@ -97,15 +97,15 @@ function draw() {
   line(0, rsiTop - 5, W, rsiTop - 5, "#ffffff1f");
 
   // support under the base, and the high of the morning
-  rect(x(28), y(48.93), x(AT) - x(28), y(48.81) - y(48.93), "#53b4ff2b", { stroke: "#53b4ff66" });
+  rect(x(28), y(48.93), x(AT) - x(28), y(48.81) - y(48.93), "#83d7ff2b", { stroke: "#83d7ff66" });
   text(x(28), y(48.81) + 13, "Support", BLUE);
   const morning = Math.max(...bars.slice(0, AT).map(b => b.h));
   line(x(15), y(morning), right, y(morning), GOLD, { "stroke-dasharray": "2 4", opacity: .8 });
   text(x(15), y(morning) - 5, `Morning high ${morning.toFixed(2)}`, GOLD);
 
   // the planned trade: what is risked, and twice that as the target
-  rect(x(AT), y(TARGET), right - x(AT), y(ENTRY) - y(TARGET), "#2bd46417");
-  rect(x(AT), y(ENTRY), right - x(AT), y(STOP) - y(ENTRY), "#ff6b5724");
+  rect(x(AT), y(TARGET), right - x(AT), y(ENTRY) - y(TARGET), "#44e39b17");
+  rect(x(AT), y(ENTRY), right - x(AT), y(STOP) - y(ENTRY), "#ffab9c24");
 
   // candles, volume
   const most = Math.max(...shown.map(b => b.v)), body = Math.max(1.6, step * .68);
@@ -122,7 +122,7 @@ function draw() {
     curve(shown.map((_, k) => [x(k + first), y(values[k + first])]), color, color === BLUE ? { "stroke-dasharray": "5 3" } : {}));
 
   // entry, stop, target, each with its price on the axis
-  const tag = (price, color, ink = "#04120a") => {
+  const tag = (price, color, ink = "#071b51") => {
     rect(right + 1, y(price) - 8, AXIS - 2, 16, color, { rx: 3 });
     text(right + 6, y(price) + 4, price.toFixed(2), ink, { "font-weight": 700 });
   };
@@ -132,7 +132,7 @@ function draw() {
     tag(price, color);
   }
   const ax = x(AT), ay = y(bars[AT].l) + 6;
-  make("path", { d: `M${ax} ${ay}l6 9h-3.500v7h-5v-7h-3.500Z`, fill: UP, stroke: "#04120a" }, svg);
+  make("path", { d: `M${ax} ${ay}l6 9h-3.500v7h-5v-7h-3.500Z`, fill: UP, stroke: "#071b51" }, svg);
   text(ax + 9, ay + 15, "Buy", UP, { "font-weight": 700 });
 
   const now = bars[bars.length - 1], colour = now.c >= now.o ? UP : DOWN;
@@ -141,7 +141,7 @@ function draw() {
 
   // RSI
   const r = v => foot - 4 - v / 100 * (foot - 4 - rsiTop);
-  rect(0, r(70), right, r(30) - r(70), "#b78bff12");
+  rect(0, r(70), right, r(30) - r(70), "#dfc3ff12");
   for (const v of [70, 30]) {
     line(0, r(v), right, r(v), "#ffffff30", { "stroke-dasharray": "3 4" });
     text(right + 6, r(v) + 4, String(v));
@@ -153,8 +153,8 @@ function draw() {
   const cross = make("g", { visibility: "hidden", "pointer-events": "none" }, svg);
   const down = make("line", { y1: top, y2: foot, stroke: "#ffffff70", "stroke-dasharray": "3 3" }, cross);
   const across = make("line", { x1: 0, x2: right, stroke: "#ffffff70", "stroke-dasharray": "3 3" }, cross);
-  const chip = make("rect", { x: right + 1, width: AXIS - 2, height: 16, rx: 3, fill: "#e8f2ec" }, cross);
-  const value = make("text", { x: right + 6, fill: "#04120a", "font-weight": 700 }, cross);
+  const chip = make("rect", { x: right + 1, width: AXIS - 2, height: 16, rx: 3, fill: "#eaf4ff" }, cross);
+  const value = make("text", { x: right + 6, fill: "#071b51", "font-weight": 700 }, cross);
 
   const read = i => {
     const b = bars[i], move = (b.c / b.o - 1) * 100;

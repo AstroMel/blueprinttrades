@@ -136,6 +136,9 @@ const init = () => {
     uniform float clock,openBook,show,turn,lens;
     uniform vec3 center,viewV;
     uniform vec2 size;
+    // Match the site's navy and blue without tinting the printed cover.
+    const vec3 ground=vec3(8.,27.,98.)/255.;
+    const vec3 brand=vec3(127.,170.,255.)/255.;
     out vec4 color;
     float sat(float n){return clamp(n,0.,1.);}
     float sq(float a){return a*a;}
@@ -163,7 +166,7 @@ const init = () => {
       float rim=exp(-sq((R.x+.82)*9.*gloss))*.82;
       vec3 env=tint*(.084+.34*top+.19*max(0.,-R.z)+fill+.72*strip+.77*rim+.81*s);
       env+=vec3(1.,.89,.71)*pow(sat(key),90.*gloss)*.66;
-      env+=vec3(.38,.98,.81)*(1.26*pow(sat(back),13.)+.51*edge*sat(n.y+.4));
+      env+=mix(brand,vec3(.7,.85,1.),.36)*(1.26*pow(sat(back),13.)+.51*edge*sat(n.y+.4));
       env+=vec3(.77,.91,1.)*edge*.38;
       return env;
     }
@@ -176,12 +179,12 @@ const init = () => {
 
         float fog=blur(q*3.2+vec2(clock*.078,clock*.04))*.68+.32*blur(q*8.-clock*.053);
         float haze=exp(-1.6*sq(q.y-.15)-.64*sq(q.x))*(.25+fog*.94);
-        vec3 light=mix(vec3(.162,.098,.031),vec3(.008,.205,.161),smoothstep(-.75,.50,q.x))*(.66+.54*show);
-        vec3 c=vec3(.004,.015,.018)+haze*light;
+        vec3 light=mix(vec3(.182,.112,.059),brand*.37,smoothstep(-1.3,.78,q.x))*(.86+.46*show);
+        vec3 c=ground+haze*light;
         float beam=exp(-sq((q.x-.38*q.y+.43)*3.))*.051+exp(-sq((q.x-.34*q.y-.64)*5.))*.028;
-        c+=vec3(.42,.9,.7)*beam*sat(q.y+.8);
+        c+=brand*beam*sat(q.y+.8);
         float pool=exp(-sq((q.y+.73)*7.)-sq(q.x*.78));
-        c+=vec3(.026,.079,.064)*pool;
+        c+=brand*.18*pool;
         c*=1.-.95*exp(-sq((q.y+.765-openBook*.063)*11.)-sq(q.x/(.52+.39*openBook)));
         float alpha=(1.-smoothstep(.66,1.,abs(p.y)))*(.9-.48*smoothstep(.64,1.,abs(p.x)));
         for(int i=0;i<2;i++){
@@ -190,7 +193,7 @@ const init = () => {
           u.y-=clock*(.215+.11*f); u.x+=sin(.7*clock+f)*.21;
           vec2 id=floor(u); float h=hash(id);
           float d=length(fract(u)-.2-.6*vec2(h,hash(id+21.)));
-          c+=mix(vec3(.28,.91,.74),vec3(1.,.73,.38),h)*smoothstep(.79,.98,h)*(.26+.14*sin(clock*2.+h*179.))*(exp(-sq(d*38.))+exp(-sq(d*8.))*.21);
+          c+=mix(brand,vec3(1.,.73,.38),h)*smoothstep(.79,.98,h)*(.26+.14*sin(clock*2.+h*179.))*(exp(-sq(d*38.))+exp(-sq(d*8.))*.21);
         }
         color=vec4(c+grain*.013,alpha);return;
       }
@@ -217,12 +220,12 @@ const init = () => {
           c=tex*(.74+.39*light)+vec3(.99,.89,.77)*(.15*highlight+.035*uv.y);
           c+=smoothstep(.64,.91,tex.r)*vec3(.13,.085,.008)*highlight;
         }else{
-          c=tex*mix(vec3(.39,.44,.42),vec3(.92,.88,.79),light)*(.97-.26*show);
-          c+=show*vec3(.02,.065,.055)*uv.y;
+          c=tex*mix(vec3(.39,.47,.58),vec3(.87,.9,.98),light)*(.97-.26*show);
+          c+=show*brand*.084*uv.y;
           float ao=exp(-sq((abs(P.x)-1.18)*1.65)-sq((P.y+.04)*3.7));
           c*=1.-.63*show*ao;
           c*=mix(vec3(1.),vec3(.64,.74,.79)+vec3(.44,.37,.37)*sat(1.-abs(P.x)*.62),show);
-          c+=vec3(.034,.13,.086)*show*exp(-sq((P.y-.97)*3.));
+          c+=brand*.165*show*exp(-sq((P.y-.97)*3.));
           c+=show*.075*vec3(1.,.53,.21)*exp(-sq((P.x+1.24)*1.25)-sq(P.y*2.));
           c+=show*vec3(.025,.038,.05)*exp(-sq((P.x-1.32)*1.2)-sq(P.y*2.));
         }
@@ -235,7 +238,7 @@ const init = () => {
       }else if(mode==4){
         c=vec3(.036,.041,.113)+.079*max(0.,n.z);
       }else if(mode==10||mode==11){
-        vec3 tint=mode==10?vec3(.018,.91,.55):vec3(.96,.464,.159);
+        vec3 tint=mode==10?brand:vec3(.96,.464,.159);
         c=tint*(.45+uv.y*.39+.21*n.z+.19*n.x)+metal(n,V,tint,.85)*.29;
         c+=vec3(.15,.24,.23)*sat(n.z);
         c+=.29*tint*pow(1.-sat(dot(n,V)),2.);
